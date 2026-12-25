@@ -1,0 +1,3206 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Materials Design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202933;background:#fdfcf8;--blue:#214eb9;--rule:#dedfd9;--side:305px;font:15px Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#f3f3ee;border-right:1px solid var(--rule);display:flex;flex-direction:column;z-index:4}
+.brand{display:flex;align-items:center;gap:12px;padding:25px 21px;font:bold 23px Georgia;letter-spacing:-.8px}
+input{margin:0 17px;padding:12px;border:1px solid #d7d9d5;border-radius:7px;background:#fff;font:14px Arial;width:calc(100% - 34px)}
+nav{overflow:auto;padding:8px 11px 35px}nav a{display:flex;gap:13px;padding:10px 11px;text-decoration:none;font:14px/1.4 Arial;color:#414950;border-radius:6px}nav a:hover,button:hover{background:#e8e9e6}nav a[aria-current]{color:#183faa;background:#dfe7fb;font-weight:bold}
+small,nav span{font:12px/1.6 Menlo,monospace;color:var(--blue);letter-spacing:1px}nav span{color:#727981;letter-spacing:0}nav small{display:block;font-size:11px;color:#626968;margin:21px 11px 7px;font-weight:bold}
+main{margin-left:var(--side)}.bar,footer{display:flex;align-items:center;gap:10px}button{cursor:pointer;border:1px solid var(--rule);padding:8px 12px;background:transparent;border-radius:6px;color:inherit;font:14px Arial}button:disabled{opacity:.35;cursor:default}
+.bar{position:sticky;top:0;z-index:2;background:#fdfcf8;border-bottom:1px solid var(--rule);padding:13px 4%;font-size:14px;color:#535d65}
+#group{margin-right:auto}#progress{position:absolute;height:2px;bottom:-1px;left:0;background:var(--blue)}
+section{width:min(84%,820px);margin:auto;font:19px/1.68 Georgia,serif;padding-bottom:70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding:35px 0 28px;margin-bottom:32px}
+header svg{width:30%;flex:none}h1,h2,h3{font-weight:normal;line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(38px,4.3vw,65px);margin:15px 0}h2{font-size:1.75em;margin-top:1.6em}h3{font-size:1.32em;margin-top:1.5em}
+article>p:first-of-type{font-size:1.16em}li::marker,a{color:var(--blue)}li{padding-left:4px;margin:5px 0}ul,ol{padding-left:24px}
+.wrap,pre,p:has(math){overflow:auto}table{width:100%;border-collapse:collapse;font: .83em/1.5 Arial;text-align:left}td,th{padding:12px;border-bottom:1px solid var(--rule)}th{background:#edf1f9;color:#203e76}
+pre{padding:20px;background:#f1f3f5;font:14px/1.45 Menlo,monospace;color:#193c76}pre code{display:block;width:max-content;margin:auto}footer{justify-content:space-between;border-top:1px solid var(--rule);padding-top:24px;margin-top:42px}#next{background:var(--blue);color:white}#menu,#shade{display:none}
+@media(max-width:850px){aside{display:none}main{margin:0}#menu{display:block}.open aside{display:flex}.open #shade{display:block;position:fixed;inset:0;background:#12233866;z-index:3}section{width:90%;font-size:17px}.bar{gap:5px}.bar button{padding:8px}#group{font-size:12px}header{padding:22px 0}header svg{width:25%}h1{font-size:32px}aside{max-width:88vw}}
+@media print{aside,.bar,footer{display:none}main{margin:0}section{width:100%}pre{font-size:10px}}
+</style>
+<div id=shade></div><aside><div class=brand><svg width=33 height=36 viewBox="0 0 32 36" fill="none" stroke="#214eb9" stroke-width="2"><path d="M16 2L30 10V26L16 34L2 26V10Z M2 10L16 18L30 10M16 18V34M16 2V10L23 14M16 10L9 14"/></svg>Materials Design</div>
+<input type=search id=query aria-label="Search chapters" placeholder="Search chapters…"><nav></nav></aside>
+<main><div class=bar><button id=menu>☰ Chapters</button><span id=group></span><button id=size title="Change reading size">Aa</button><button id=back aria-label="Previous chapter">←</button><button id=forward aria-label="Next chapter">→</button><div id=progress></div></div>
+<section><article hidden><header><div><small>CHAPTER 01 / 32</small><h1>What is materials design?</h1></div></header><p>Imagine you want to develop a new battery material that:</p>
+<ul>
+<li>Stores twice as much energy as existing batteries.</li>
+<li>Charges in 10 minutes.</li>
+<li>Survives 5,000 charging cycles.</li>
+<li>Costs less than $10/kg.</li>
+<li>Can be manufactured at thousands of tonnes per year.</li>
+</ul>
+<p>How do you figure out which atoms to combine, how to arrange them, how to physically produce the material and whether it will actually work?</p>
+<p>That is the problem of <strong>materials design</strong>.</p>
+<p>It sits at the intersection of several scientific disciplines.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>What it tells us</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chemistry</td>
+<td>Which elements react and what compounds they form</td>
+</tr>
+<tr>
+<td>Quantum mechanics</td>
+<td>How electrons behave within the material</td>
+</tr>
+<tr>
+<td>Solid-state physics</td>
+<td>How atomic arrangements determine physical properties</td>
+</tr>
+<tr>
+<td>Thermodynamics</td>
+<td>Whether a material is energetically stable</td>
+</tr>
+<tr>
+<td>Kinetics</td>
+<td>How fast it forms or transforms</td>
+</tr>
+<tr>
+<td>Crystallography</td>
+<td>How atoms are spatially arranged</td>
+</tr>
+<tr>
+<td>Computational science</td>
+<td>How to predict properties before making something</td>
+</tr>
+<tr>
+<td>Materials engineering</td>
+<td>How processing changes material performance</td>
+</tr>
+<tr>
+<td>Chemical engineering</td>
+<td>How to manufacture it economically at scale</td>
+</tr>
+</tbody></table></div>
+<p>The fundamental relationship in materials science is:</p>
+<pre><code class="language-text">             COMPOSITION
+                  +
+              PROCESSING
+                  │
+                  ▼
+               STRUCTURE
+                  │
+                  ▼
+              PROPERTIES
+                  │
+                  ▼
+             PERFORMANCE
+</code></pre>
+<p>Almost everything in materials engineering revolves around understanding and controlling these relationships.</p>
+</article><article hidden><header><div><small>CHAPTER 02 / 32</small><h1>The entire materials development pipeline</h1></div></header><pre><code class="language-text">            Define the application
+                      │
+                      ▼
+          Define target properties
+                      │
+                      ▼
+        Understand underlying physics
+                      │
+                      ▼
+         Select chemical design space
+                      │
+                      ▼
+       Generate candidate compositions
+                      │
+                      ▼
+        Generate atomic structures
+                      │
+                      ▼
+       Quantum mechanical simulation
+                 DFT / DFT+U
+                      │
+                      ▼
+         Thermodynamic screening
+                      │
+                      ▼
+       Molecular dynamics simulation
+                      │
+                      ▼
+       Microstructure and device models
+                      │
+                      ▼
+          Select promising candidates
+                      │
+                      ▼
+           Design synthesis route
+                      │
+                      ▼
+           Physical experimentation
+                      │
+                      ▼
+         Material characterization
+                      │
+                      ▼
+          Functional performance tests
+                      │
+                      ▼
+           Iterative optimization ◄────┐
+                      │                │
+                      └────────────────┘
+                      │
+                      ▼
+              Pilot production
+                      │
+                      ▼
+          Industrial manufacturing
+                      │
+                      ▼
+       Qualification and commercialization
+</code></pre>
+<p>Different materials require different combinations of these steps. DFT is particularly useful when electronic structure and atomic interactions determine performance.</p>
+<p>Throughout this report, we will use <strong>lithium iron phosphate (LiFePO₄ or LFP)</strong>, a battery cathode material, as a running example.</p>
+<p>We&#39;ll also connect the same concepts to alloys, semiconductors, polymers and catalysts.</p>
+</article><article hidden><header><div><small>CHAPTER 03 / 32</small><h1>Understanding what a material actually is</h1></div></header><p>Before understanding DFT, you need to understand the different levels at which a material exists.</p>
+<h2>3.1 Elements</h2>
+<p>Everything starts with elements.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Symbol</th>
+<th>Relevant characteristics</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lithium</td>
+<td>Li</td>
+<td>Lightweight, readily loses an electron</td>
+</tr>
+<tr>
+<td>Iron</td>
+<td>Fe</td>
+<td>Multiple oxidation states</td>
+</tr>
+<tr>
+<td>Oxygen</td>
+<td>O</td>
+<td>Electronegative, forms strong bonds</td>
+</tr>
+<tr>
+<td>Phosphorus</td>
+<td>P</td>
+<td>Forms stable phosphate groups</td>
+</tr>
+<tr>
+<td>Carbon</td>
+<td>C</td>
+<td>Can form highly diverse structures</td>
+</tr>
+<tr>
+<td>Silicon</td>
+<td>Si</td>
+<td>Useful semiconductor</td>
+</tr>
+<tr>
+<td>Nickel</td>
+<td>Ni</td>
+<td>Useful transition-metal redox chemistry</td>
+</tr>
+</tbody></table></div>
+<p>An element&#39;s chemical behavior is largely determined by its electronic configuration.</p>
+<p>For example, lithium has three electrons.</p>
+<pre><code class="language-text">Lithium atom
+
+1s² 2s¹
+
+Inner electrons    2
+Outer electron     1
+</code></pre>
+<p>Lithium can lose its outer electron.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mo>→</mo><mi>L</mi><msup><mi>i</mi><mo>+</mo></msup><mo>+</mo><msup><mi>e</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">Li \rightarrow Li^+ + e^-</annotation></semantics></math></span></p>
+<p>That ability is fundamental to lithium-ion batteries.</p>
+<h2>3.2 Chemical bonding</h2>
+<p>Atoms interact through their electrons.</p>
+<p>The nature of these interactions determines the properties of the resulting material.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Bond</th>
+<th>Mechanism</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ionic</td>
+<td>Attraction between oppositely charged ions</td>
+<td>NaCl</td>
+</tr>
+<tr>
+<td>Covalent</td>
+<td>Sharing of electrons</td>
+<td>Diamond</td>
+</tr>
+<tr>
+<td>Metallic</td>
+<td>Delocalized electrons across atoms</td>
+<td>Copper</td>
+</tr>
+<tr>
+<td>Hydrogen bonding</td>
+<td>Attraction involving polarized hydrogen</td>
+<td>Water, nylon</td>
+</tr>
+<tr>
+<td>Van der Waals</td>
+<td>Weak interactions between atoms or molecules</td>
+<td>Graphite layers</td>
+</tr>
+</tbody></table></div>
+<p>Real materials frequently contain multiple types of bonding.</p>
+<p>In LiFePO₄:</p>
+<ul>
+<li>Lithium has predominantly ionic interactions.</li>
+<li>Phosphorus and oxygen form strong covalent bonds.</li>
+<li>Iron and oxygen exhibit mixed ionic and covalent character.</li>
+<li>Iron provides the redox chemistry responsible for charge storage.</li>
+</ul>
+<h2>3.3 Chemical composition</h2>
+<p>A chemical formula tells you which atoms are present and their ratios.</p>
+<p>For example:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">LiFePO_4</annotation></semantics></math></span></p>
+<p>Contains:</p>
+<ul>
+<li>One lithium atom</li>
+<li>One iron atom</li>
+<li>One phosphorus atom</li>
+<li>Four oxygen atoms</li>
+</ul>
+<p>But knowing the formula alone is insufficient.</p>
+<p>You also need to know how the atoms are arranged.</p>
+<h2>3.4 Atomic structure</h2>
+<p>Consider diamond and graphite.</p>
+<p>Both consist entirely of carbon.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Diamond</th>
+<th>Graphite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Composition</td>
+<td>Carbon</td>
+<td>Carbon</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>Three-dimensional network</td>
+<td>Layered sheets</td>
+</tr>
+<tr>
+<td>Bonding</td>
+<td>Primarily sp³</td>
+<td>Primarily sp²</td>
+</tr>
+<tr>
+<td>Mechanical behavior</td>
+<td>Extremely hard</td>
+<td>Soft and easily sheared</td>
+</tr>
+<tr>
+<td>Electrical behavior</td>
+<td>Insulating when pure</td>
+<td>Conductive along layers</td>
+</tr>
+</tbody></table></div>
+<p>Changing the atomic arrangement fundamentally changes the material.</p>
+<p>This is one of the reasons computational materials discovery is difficult. You must search through both <strong>chemical compositions and atomic configurations</strong>.</p>
+</article><article hidden><header><div><small>CHAPTER 04 / 32</small><h1>Crystallography — How atoms are arranged</h1></div></header><p>Most metals, ceramics and conventional semiconductors contain crystalline regions.</p>
+<p>A crystal has a repeating arrangement of atoms.</p>
+<h2>4.1 Unit cell</h2>
+<p>A unit cell is a repeating building block of a crystal.</p>
+<pre><code class="language-text">Unit cell                 Repeated crystal
+
+●──────●                  ●────●────●────●
+│      │                  │    │    │    │
+│  ○   │                  │ ○  │ ○  │ ○  │
+│      │                  │    │    │    │
+●──────●                  ●────●────●────●
+                          │    │    │    │
+                          │ ○  │ ○  │ ○  │
+                          ●────●────●────●
+</code></pre>
+<p>In three dimensions, the unit cell is described using six lattice parameters.</p>
+<ul>
+<li>Three lengths, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math></span></li>
+<li>Three angles, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo separator="true">,</mo><mi>β</mi><mo separator="true">,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta,\gamma</annotation></semantics></math></span></li>
+</ul>
+<p>You must also specify the location and identity of every atom within the cell.</p>
+<h2>4.2 Common crystal structures</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Example</th>
+<th>Relevance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Face-centered cubic</td>
+<td>Aluminum, copper</td>
+<td>Ductile metals</td>
+</tr>
+<tr>
+<td>Body-centered cubic</td>
+<td>Room-temperature iron</td>
+<td>Structural alloys</td>
+</tr>
+<tr>
+<td>Hexagonal close-packed</td>
+<td>Magnesium</td>
+<td>Lightweight alloys</td>
+</tr>
+<tr>
+<td>Diamond cubic</td>
+<td>Silicon</td>
+<td>Electronics</td>
+</tr>
+<tr>
+<td>Perovskite</td>
+<td>CaTiO₃</td>
+<td>Solar cells, electronics</td>
+</tr>
+<tr>
+<td>Olivine</td>
+<td>LiFePO₄</td>
+<td>Battery cathodes</td>
+</tr>
+<tr>
+<td>Spinel</td>
+<td>LiMn₂O₄</td>
+<td>Battery materials</td>
+</tr>
+<tr>
+<td>Layered oxide</td>
+<td>LiCoO₂</td>
+<td>Battery cathodes</td>
+</tr>
+</tbody></table></div>
+<h2>4.3 Crystal structure files</h2>
+<p>A computational scientist generally represents a crystal using formats such as:</p>
+<ul>
+<li>CIF — Crystallographic Information File</li>
+<li>POSCAR — commonly used by VASP</li>
+<li>XYZ — atomic coordinates</li>
+<li>Periodic structure objects in ASE or pymatgen</li>
+</ul>
+<p>A crystal structure file describes information such as:</p>
+<pre><code class="language-text">Chemical composition
+Lattice dimensions
+Lattice angles
+Atomic species
+Fractional coordinates
+Symmetry
+Occupancies
+</code></pre>
+<p>This is one of the primary inputs to a DFT calculation.</p>
+<h2>4.4 Defects</h2>
+<p>Real materials are imperfect.</p>
+<p>They contain defects such as:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vacancy</td>
+<td>An atom is missing</td>
+</tr>
+<tr>
+<td>Interstitial</td>
+<td>An additional atom occupies an available space</td>
+</tr>
+<tr>
+<td>Substitution</td>
+<td>One element replaces another</td>
+</tr>
+<tr>
+<td>Antisite</td>
+<td>An atom occupies another species&#39; site</td>
+</tr>
+<tr>
+<td>Dislocation</td>
+<td>A line defect in a crystal</td>
+</tr>
+<tr>
+<td>Grain boundary</td>
+<td>Interface between differently oriented crystals</td>
+</tr>
+<tr>
+<td>Stacking fault</td>
+<td>Error in the stacking sequence</td>
+</tr>
+</tbody></table></div>
+<p>Defects can be deliberately introduced to improve performance.</p>
+<p>For example:</p>
+<ul>
+<li>Phosphorus doping changes the conductivity of silicon.</li>
+<li>Carbon changes the mechanical properties of iron.</li>
+<li>Oxygen vacancies can change ceramic conductivity.</li>
+<li>Iron occupying lithium sites in LFP can interfere with lithium transport.</li>
+</ul>
+<p>A significant portion of materials engineering involves controlling these imperfections.</p>
+</article><article hidden><header><div><small>CHAPTER 05 / 32</small><h1>Starting a materials discovery project</h1></div></header><p>Suppose we want to design a better battery cathode.</p>
+<p>The first step is defining measurable engineering targets.</p>
+<h2>5.1 Target product profile</h2>
+<p>An illustrative research specification might be:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th align="right">Target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Specific capacity</td>
+<td align="right">&gt;180 mAh/g</td>
+</tr>
+<tr>
+<td>Average voltage vs lithium</td>
+<td align="right">&gt;3.5 V</td>
+</tr>
+<tr>
+<td>Cycle life</td>
+<td align="right">&gt;3,000 cycles</td>
+</tr>
+<tr>
+<td>Capacity retention</td>
+<td align="right">&gt;80%</td>
+</tr>
+<tr>
+<td>Material cost</td>
+<td align="right">&lt;$10/kg</td>
+</tr>
+<tr>
+<td>Charging capability</td>
+<td align="right">4C</td>
+</tr>
+<tr>
+<td>Scarce elements</td>
+<td align="right">Minimized</td>
+</tr>
+<tr>
+<td>Manufacturing</td>
+<td align="right">Compatible with existing equipment</td>
+</tr>
+</tbody></table></div>
+<p>These are hypothetical design targets.</p>
+<p>Each target needs to be translated into an underlying scientific problem.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Engineering objective</th>
+<th>Scientific quantity to investigate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>More stored energy</td>
+<td>Redox potential and accessible electrons</td>
+</tr>
+<tr>
+<td>Faster charging</td>
+<td>Ionic migration barriers</td>
+</tr>
+<tr>
+<td>Better conductivity</td>
+<td>Electronic structure and carrier transport</td>
+</tr>
+<tr>
+<td>Longer lifetime</td>
+<td>Structural stability and degradation</td>
+</tr>
+<tr>
+<td>Better safety</td>
+<td>Thermal and chemical stability</td>
+</tr>
+<tr>
+<td>Lower cost</td>
+<td>Element selection and process economics</td>
+</tr>
+<tr>
+<td>Easier manufacturing</td>
+<td>Reaction pathways and process windows</td>
+</tr>
+</tbody></table></div>
+<p>This translation is one of the most important tasks performed by a materials scientist.</p>
+</article><article hidden><header><div><small>CHAPTER 06 / 32</small><h1>Selecting the chemical design space</h1></div></header><p>You now need to decide which elements, compounds and structures are worth investigating.</p>
+<p>For a battery cathode, you might select:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Candidate elements</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mobile ion</td>
+<td>Li, Na, K</td>
+</tr>
+<tr>
+<td>Redox-active metal</td>
+<td>Fe, Mn, Ni, Co, V</td>
+</tr>
+<tr>
+<td>Framework</td>
+<td>Oxide, phosphate, sulfate</td>
+</tr>
+<tr>
+<td>Dopant</td>
+<td>Mg, Al, Ti</td>
+</tr>
+<tr>
+<td>Surface modification</td>
+<td>Carbon, oxides, phosphates</td>
+</tr>
+</tbody></table></div>
+<p>Potential candidates include:</p>
+<ul>
+<li>LiFePO₄</li>
+<li>LiMnPO₄</li>
+<li>LiCoPO₄</li>
+<li>LiNiPO₄</li>
+<li>LiFe₀.₅Mn₀.₅PO₄</li>
+<li>NaFePO₄</li>
+<li>LiMn₂O₄</li>
+<li>LiNi₀.₈Mn₀.₁Co₀.₁O₂</li>
+</ul>
+<p>Even a relatively small collection of elements produces an enormous number of possible compositions, atomic arrangements, substitutions and defects.</p>
+<h2>6.1 Chemistry-based screening</h2>
+<p>Before expensive calculations, scientists apply basic chemical rules.</p>
+<h3>Charge neutrality</h3>
+<p>Consider LiFePO₄.</p>
+<p>Typical formal oxidation states are:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><msup><mi>i</mi><mrow><mo>+</mo><mn>1</mn></mrow></msup><mi>F</mi><msup><mi>e</mi><mrow><mo>+</mo><mn>2</mn></mrow></msup><msup><mi>P</mi><mrow><mo>+</mo><mn>5</mn></mrow></msup><msubsup><mi>O</mi><mn>4</mn><mrow><mo>−</mo><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">Li^{+1}Fe^{+2}P^{+5}O_4^{-2}</annotation></semantics></math></span></p>
+<p>Total charge:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1+2+5-8=0</annotation></semantics></math></span></p>
+<p>This composition is charge-balanced.</p>
+<h3>Additional screening criteria</h3>
+<ul>
+<li>Compatible oxidation states</li>
+<li>Ionic radii</li>
+<li>Coordination preferences</li>
+<li>Electronegativity</li>
+<li>Element availability</li>
+<li>Toxicity</li>
+<li>Existing crystal prototypes</li>
+<li>Known chemical incompatibilities</li>
+</ul>
+<p>These filters reduce the number of candidates requiring simulation.</p>
+</article><article hidden><header><div><small>CHAPTER 07 / 32</small><h1>Quantum mechanics — The foundation of computational materials science</h1></div></header><p>Almost every material property ultimately emerges from interactions between nuclei and electrons.</p>
+<p>To predict these interactions from fundamental physics, we use quantum mechanics.</p>
+<p>The fundamental equation is the Schrödinger equation.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mi mathvariant="normal">Ψ</mi><mo>=</mo><mi>E</mi><mi mathvariant="normal">Ψ</mi></mrow><annotation encoding="application/x-tex">\hat{H}\Psi=E\Psi</annotation></semantics></math></span></p>
+<p>Where:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{H}</annotation></semantics></math></span></td>
+<td>Hamiltonian, describing the system&#39;s energy</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi></mrow><annotation encoding="application/x-tex">\Psi</annotation></semantics></math></span></td>
+<td>Quantum wavefunction</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span></td>
+<td>Energy of the system</td>
+</tr>
+</tbody></table></div>
+<p>For a material, contributions include:</p>
+<ul>
+<li>Electron kinetic energy</li>
+<li>Nuclear kinetic energy</li>
+<li>Electron–electron repulsion</li>
+<li>Electron–nucleus attraction</li>
+<li>Nucleus–nucleus repulsion</li>
+</ul>
+<p>The problem is computational complexity.</p>
+<p>A many-electron wavefunction depends on the coordinates and spins of all electrons. Directly solving the full interacting problem becomes extremely expensive as system size grows.</p>
+<p>This is where Density Functional Theory becomes useful.</p>
+</article><article hidden><header><div><small>CHAPTER 08 / 32</small><h1>Density Functional Theory — DFT</h1></div></header><h2>8.1 What is DFT?</h2>
+<p>Density Functional Theory is a quantum mechanical method used to calculate the electronic structure and energy of atoms, molecules and materials.</p>
+<p>It reformulates the ground-state electronic problem around electron density.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho(x,y,z)</annotation></semantics></math></span></p>
+<p>Electron density describes how electrons are distributed throughout space.</p>
+<pre><code class="language-text">Atomic arrangement
+        │
+        ▼
+Electron distribution
+        │
+        ▼
+Total energy and forces
+        │
+        ▼
+Predicted material properties
+</code></pre>
+<p>For a system containing hundreds of electrons, expressing the ground-state energy in terms of a three-dimensional density is enormously useful.</p>
+<p>Practical Kohn–Sham DFT still solves for electronic orbitals, and its accuracy depends on approximations.</p>
+<h2>8.2 What can DFT predict?</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Total energy</td>
+<td>Relative energy of a configuration</td>
+</tr>
+<tr>
+<td>Formation energy</td>
+<td>Favorability relative to elemental references</td>
+</tr>
+<tr>
+<td>Decomposition energy</td>
+<td>Stability against competing compounds</td>
+</tr>
+<tr>
+<td>Band structure</td>
+<td>Allowed electronic energies</td>
+</tr>
+<tr>
+<td>Density of states</td>
+<td>Distribution of electronic states</td>
+</tr>
+<tr>
+<td>Band gap</td>
+<td>Energy separation between occupied and unoccupied bands</td>
+</tr>
+<tr>
+<td>Atomic forces</td>
+<td>How atoms tend to move</td>
+</tr>
+<tr>
+<td>Elastic constants</td>
+<td>Resistance to deformation</td>
+</tr>
+<tr>
+<td>Magnetic ordering</td>
+<td>Preferred spin configurations</td>
+</tr>
+<tr>
+<td>Adsorption energy</td>
+<td>Interaction with a surface</td>
+</tr>
+<tr>
+<td>Defect formation energy</td>
+<td>Energetic cost of defects</td>
+</tr>
+<tr>
+<td>Migration barrier</td>
+<td>Difficulty of atomic movement</td>
+</tr>
+<tr>
+<td>Redox potential</td>
+<td>Average battery voltage from reaction energies</td>
+</tr>
+<tr>
+<td>Phonons</td>
+<td>Lattice vibrations and dynamical stability</td>
+</tr>
+</tbody></table></div>
+<p>Some of these require multiple DFT calculations and additional analysis.</p>
+<h2>8.3 How DFT actually works</h2>
+<p>The Kohn–Sham approach expresses the energy approximately through several contributions.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>=</mo><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>+</mo><msub><mi>E</mi><mrow><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>+</mo><msub><mi>E</mi><mi>H</mi></msub><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>+</mo><msub><mi>E</mi><mrow><mi>x</mi><mi>c</mi></mrow></msub><mo stretchy="false">[</mo><mi>ρ</mi><mo stretchy="false">]</mo><mo>+</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E[\rho] =
+T_s[\rho]+E_{ext}[\rho]+E_H[\rho]+E_{xc}[\rho]+E_{ion}</annotation></semantics></math></span></p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">T_s</annotation></semantics></math></span></td>
+<td>Kinetic energy of auxiliary non-interacting electrons</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>e</mi><mi>x</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{ext}</annotation></semantics></math></span></td>
+<td>Interaction between electrons and external potential</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">E_H</annotation></semantics></math></span></td>
+<td>Classical electron–electron repulsion</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>x</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{xc}</annotation></semantics></math></span></td>
+<td>Exchange and correlation effects</td>
+</tr>
+<tr>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{ion}</annotation></semantics></math></span></td>
+<td>Nuclear repulsion</td>
+</tr>
+</tbody></table></div>
+<p>The difficult term is the exchange-correlation functional.</p>
+<p>Different approximations to this term produce different computational costs and levels of accuracy.</p>
+<h3>The self-consistent field loop</h3>
+<pre><code class="language-text">Input atomic structure
+          │
+          ▼
+Guess electron density
+          │
+          ▼
+Construct effective potential
+          │
+          ▼
+Solve Kohn–Sham equations
+          │
+          ▼
+Calculate new electron density
+          │
+          ▼
+Has the density converged?
+       │           │
+       No          Yes
+       │           │
+       └── Repeat  ▼
+             Energy and forces
+</code></pre>
+<p>Once the electron density has converged, the software can calculate the total energy and forces on atoms.</p>
+<h2>8.4 Different types of DFT</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Typical use</th>
+<th>Relative cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LDA</td>
+<td>Basic solid-state calculations</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>GGA-PBE</td>
+<td>General materials screening</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>PBEsol</td>
+<td>Solid-state structures</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>DFT+U</td>
+<td>Localized transition-metal electrons</td>
+<td>Low–moderate</td>
+</tr>
+<tr>
+<td>SCAN</td>
+<td>More sophisticated bonding treatment</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td>r²SCAN</td>
+<td>Numerically improved meta-GGA calculations</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td>HSE06</td>
+<td>Electronic structure and improved band-gap predictions</td>
+<td>High</td>
+</tr>
+</tbody></table></div>
+<p>Other methods, such as GW, coupled cluster and quantum Monte Carlo, can provide additional accuracy for appropriate problems at higher computational cost.</p>
+<h2>8.5 DFT software ecosystem</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Primary use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.vasp.at/">VASP</a></td>
+<td>Periodic electronic structure</td>
+</tr>
+<tr>
+<td><a href="https://www.quantum-espresso.org/">Quantum ESPRESSO</a></td>
+<td>Open-source periodic DFT</td>
+</tr>
+<tr>
+<td><a href="https://gpaw.readthedocs.io/">GPAW</a></td>
+<td>Python-integrated electronic structure</td>
+</tr>
+<tr>
+<td><a href="https://www.cp2k.org/">CP2K</a></td>
+<td>DFT and molecular dynamics</td>
+</tr>
+<tr>
+<td><a href="https://www.abinit.org/">ABINIT</a></td>
+<td>First-principles materials calculations</td>
+</tr>
+<tr>
+<td><a href="https://www.faccts.de/orca/">ORCA</a></td>
+<td>Molecular quantum chemistry</td>
+</tr>
+<tr>
+<td><a href="https://pyscf.org/">PySCF</a></td>
+<td>Electronic structure research</td>
+</tr>
+<tr>
+<td><a href="https://ase-lib.org/">ASE</a></td>
+<td>Atomistic simulation workflows</td>
+</tr>
+<tr>
+<td><a href="https://pymatgen.org/">pymatgen</a></td>
+<td>Materials analysis and structure manipulation</td>
+</tr>
+</tbody></table></div>
+</article><article hidden><header><div><small>CHAPTER 09 / 32</small><h1>What an actual DFT workflow looks like</h1></div></header><p>Let&#39;s perform a conceptual computational investigation of LiFePO₄.</p>
+<h2>Step 1 — Obtain the crystal structure</h2>
+<p>Retrieve an experimentally determined or previously computed crystal structure from a materials database.</p>
+<p>Common databases include:</p>
+<ul>
+<li><a href="https://materialsproject.org/">Materials Project</a></li>
+<li><a href="https://oqmd.org/">OQMD</a></li>
+<li><a href="https://aflow.org/">AFLOW</a></li>
+<li><a href="https://nomad-lab.eu/">NOMAD</a></li>
+<li><a href="https://www.crystallography.net/cod/">Crystallography Open Database</a></li>
+<li><a href="https://jarvis.nist.gov/">JARVIS</a></li>
+</ul>
+<h2>Step 2 — Configure the calculation</h2>
+<p>The scientist chooses parameters such as:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exchange-correlation functional</td>
+<td>Electronic approximation</td>
+</tr>
+<tr>
+<td>Pseudopotentials</td>
+<td>Representation of core electrons</td>
+</tr>
+<tr>
+<td>Plane-wave cutoff</td>
+<td>Basis-set resolution</td>
+</tr>
+<tr>
+<td>K-point mesh</td>
+<td>Sampling of reciprocal space</td>
+</tr>
+<tr>
+<td>Spin polarization</td>
+<td>Treatment of magnetism</td>
+</tr>
+<tr>
+<td>Hubbard U</td>
+<td>Correction for localized electrons</td>
+</tr>
+<tr>
+<td>Energy tolerance</td>
+<td>Electronic convergence</td>
+</tr>
+<tr>
+<td>Force tolerance</td>
+<td>Structural convergence</td>
+</tr>
+</tbody></table></div>
+<p>These choices must be justified and convergence-tested.</p>
+<p>A calculation can finish successfully and still produce scientifically misleading results.</p>
+<h2>Step 3 — Geometry optimization</h2>
+<p>The initial atomic structure may contain residual forces.</p>
+<p>DFT calculates those forces and the geometry optimization algorithm moves atoms toward a lower-energy configuration.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>E</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>R</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">F_i=-\frac{\partial E}{\partial R_i}</annotation></semantics></math></span></p>
+<pre><code class="language-text">Starting structure
+        │
+   Calculate forces
+        │
+      Move atoms
+        │
+   Recalculate energy
+        │
+     Repeat until
+   forces are small
+        │
+        ▼
+ Relaxed structure
+</code></pre>
+<p>The resulting structure is generally a local energy minimum.</p>
+<p>Finding the global minimum may require testing multiple structures and magnetic configurations.</p>
+<h2>Step 4 — Calculate electronic properties</h2>
+<p>The scientist might calculate:</p>
+<ul>
+<li>Band structure</li>
+<li>Density of states</li>
+<li>Projected density of states</li>
+<li>Charge density</li>
+<li>Magnetic moments</li>
+<li>Charge localization</li>
+</ul>
+<p>This helps determine which atoms participate in electrochemical reactions and how easily electrons might move.</p>
+<h2>Step 5 — Calculate battery voltage</h2>
+<p>During charging, lithium is removed from LFP.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>→</mo><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>+</mo><mi>L</mi><msup><mi>i</mi><mo>+</mo></msup><mo>+</mo><msup><mi>e</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">LiFePO_4\rightarrow FePO_4+Li^++e^-</annotation></semantics></math></span></p>
+<p>Iron changes from Fe²⁺ toward Fe³⁺.</p>
+<p>To calculate the average voltage relative to lithium metal, we consider the insertion reaction.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>+</mo><mi>L</mi><mi>i</mi><mo>→</mo><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">FePO_4+Li\rightarrow LiFePO_4</annotation></semantics></math></span></p>
+<p>The equilibrium voltage is:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi></mrow><mrow><mi>n</mi><mi>F</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V=-\frac{\Delta G}{nF}</annotation></semantics></math></span></p>
+<p>Using DFT total energies as a zero-temperature approximation:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>≈</mo><mo>−</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>E</mi><mo stretchy="false">(</mo><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>E</mi><mo stretchy="false">(</mo><mi>L</mi><mi>i</mi><mo stretchy="false">)</mo></mrow><mi>e</mi></mfrac></mrow><annotation encoding="application/x-tex">V\approx-\frac{E(LiFePO_4)-E(FePO_4)-E(Li)}{e}</annotation></semantics></math></span></p>
+<p>Here the energies are normalized per formula unit, with one electron transferred.</p>
+<h3>A real published example</h3>
+<p>Zhou and colleagues demonstrated how much the computational method matters for LFP.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th align="right">Predicted voltage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Standard GGA</td>
+<td align="right">2.97 V</td>
+</tr>
+<tr>
+<td>GGA+U</td>
+<td align="right">3.47 V</td>
+</tr>
+<tr>
+<td>Experimental reference</td>
+<td align="right">3.50 V</td>
+</tr>
+</tbody></table></div>
+<p>The treatment of localized iron electrons substantially improved the prediction. <a href="https://arxiv.org/pdf/cond-mat/0406382">Zhou et al., First-principles prediction of redox potentials in transition-metal compounds</a></p>
+<p>This is an excellent example of why materials discovery requires scientific judgment alongside computational automation.</p>
+</article><article hidden><header><div><small>CHAPTER 10 / 32</small><h1>Thermodynamics — Can the material exist?</h1></div></header><p>A candidate can possess excellent predicted properties and still decompose into other compounds.</p>
+<p>Thermodynamics helps determine whether it is energetically favorable.</p>
+<h2>10.1 Formation energy</h2>
+<p>The formation energy of a compound is its energy relative to the constituent elements in their reference states.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mi>f</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>d</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>n</mi><mi>i</mi></msub><msub><mi>μ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta E_f =
+E_{compound}-\sum_i n_i\mu_i</annotation></semantics></math></span></p>
+<p>Where:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{compound}</annotation></semantics></math></span> is the compound&#39;s total energy.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i</annotation></semantics></math></span> is the number of atoms of element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math></span> is its reference energy.</li>
+</ul>
+<p>A negative formation energy indicates favorability relative to the elemental reference states.</p>
+<p>However, other combinations of compounds may have even lower energy.</p>
+<h2>10.2 Convex hull</h2>
+<p>Suppose we have a chemical system with elements A and B.</p>
+<p>Potential compounds include:</p>
+<ul>
+<li>A</li>
+<li>A₃B</li>
+<li>AB</li>
+<li>AB₂</li>
+<li>B</li>
+</ul>
+<p>We calculate their formation energies and identify the lowest-energy combinations at each composition.</p>
+<p>The resulting lower boundary is called the <strong>convex hull</strong>.</p>
+<pre><code class="language-text">Formation
+energy
+
+  0    ● A                         ● B
+        \                         /
+         \          ×            /
+          \     Candidate       /
+           ●                   /
+            \                 ●
+             \               /
+              ●─────────────●
+
+      ──────────────────────────────
+            Composition →
+</code></pre>
+<p>The vertical distance between a candidate and the hull is its energy above hull.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mrow><mi>h</mi><mi>u</mi><mi>l</mi><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>c</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>i</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>b</mi><mi>l</mi><mi>e</mi><mtext> </mtext><mi>m</mi><mi>i</mi><mi>x</mi><mi>t</mi><mi>u</mi><mi>r</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{hull}=E_{candidate}-E_{stable\ mixture}</annotation></semantics></math></span></p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Illustrative result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 meV/atom</td>
+<td>On the calculated hull</td>
+</tr>
+<tr>
+<td>10 meV/atom</td>
+<td>Close to the calculated hull</td>
+</tr>
+<tr>
+<td>50 meV/atom</td>
+<td>Metastability warrants investigation</td>
+</tr>
+<tr>
+<td>200 meV/atom</td>
+<td>Strong predicted decomposition driving force</td>
+</tr>
+</tbody></table></div>
+<p>These are illustrative interpretations. There is no universal synthesizability threshold.</p>
+<p>A material can be above the hull and still be experimentally accessible because of kinetic barriers, entropy, pressure or other conditions.</p>
+<p>The <a href="https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds">Materials Project phase diagram documentation</a> explains the computational construction and limitations of these diagrams.</p>
+<h2>10.3 Gibbs free energy</h2>
+<p>Real manufacturing occurs at finite temperatures and pressures.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mi>H</mi><mo>−</mo><mi>T</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">G=H-TS</annotation></semantics></math></span></p>
+<p>Where:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span> is Gibbs free energy.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> is enthalpy.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> is temperature.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> is entropy.</li>
+</ul>
+<p>At higher temperatures, entropy can stabilize phases that would otherwise be unfavorable.</p>
+<p>This is particularly important for:</p>
+<ul>
+<li>High-entropy alloys</li>
+<li>Solid solutions</li>
+<li>Polymorphic materials</li>
+<li>High-temperature ceramics</li>
+<li>Phase-change materials</li>
+</ul>
+<h2>10.4 CALPHAD</h2>
+<p>CALPHAD stands for Calculation of Phase Diagrams.</p>
+<p>It combines thermodynamic models with computational and experimental data to predict phase equilibria.</p>
+<p>It is particularly useful for industrial alloy design.</p>
+<p>For example, when designing steel, you might want to know:</p>
+<ul>
+<li>Which phases exist at 900°C?</li>
+<li>What happens during cooling?</li>
+<li>How much carbon remains dissolved?</li>
+<li>When do carbides precipitate?</li>
+<li>Which composition avoids undesirable phases?</li>
+</ul>
+<p>Tools include:</p>
+<ul>
+<li>Thermo-Calc</li>
+<li>Pandat</li>
+<li>FactSage</li>
+<li>pycalphad</li>
+</ul>
+<p>DFT can provide some underlying energetic data. CALPHAD extends the analysis to practical multicomponent thermodynamic conditions.</p>
+</article><article hidden><header><div><small>CHAPTER 11 / 32</small><h1>Kinetics — Will the material actually form?</h1></div></header><p>Thermodynamics tells you the preferred equilibrium state.</p>
+<p>Kinetics tells you how quickly a system can reach a particular state.</p>
+<p>A reaction may be thermodynamically favorable while remaining extremely slow.</p>
+<h2>11.1 Activation energy</h2>
+<pre><code class="language-text">Energy
+  │                  ‡
+  │                 / \
+  │                /   \
+  │  Reactants ───/     \
+  │                      \
+  │                       ─── Products
+  │
+  └───────────────────────────────
+           Reaction coordinate
+</code></pre>
+<p>The system must overcome an energy barrier.</p>
+<p>The temperature dependence of a reaction rate is often approximated by the Arrhenius equation.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>E</mi><mi>a</mi></msub><mi mathvariant="normal">/</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">k=Ae^{-E_a/k_BT}</annotation></semantics></math></span></p>
+<p>Where:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> is the rate constant.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> is the prefactor.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">E_a</annotation></semantics></math></span> is activation energy.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">k_B</annotation></semantics></math></span> is Boltzmann&#39;s constant.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> is temperature.</li>
+</ul>
+<p>This explains why heating, changing particle sizes, introducing catalysts and altering reaction pathways can dramatically change synthesis outcomes.</p>
+<h2>11.2 Nudged Elastic Band — NEB</h2>
+<p>NEB is a computational technique for estimating minimum-energy pathways and migration barriers.</p>
+<p>For LFP, we might investigate how a lithium ion moves between neighboring sites.</p>
+<pre><code class="language-text">Initial site       Transition       Final site
+
+   Li ●               ●                ○
+      │              / \               │
+      ○             /   \              ● Li
+</code></pre>
+<p>Several intermediate configurations are constructed and optimized along a pathway.</p>
+<p>DFT can calculate their energies.</p>
+<p>The resulting energy barrier helps estimate how difficult lithium movement is.</p>
+<p>Nishimura and colleagues experimentally visualized lithium diffusion pathways in LFP using neutron-based structural analysis. <a href="https://www.nature.com/articles/nmat2251">Nature Materials, Experimental visualization of lithium diffusion in LixFePO₄</a></p>
+<p>This is a direct connection between computational predictions, atomic structure and experimental characterization.</p>
+</article><article hidden><header><div><small>CHAPTER 12 / 32</small><h1>Molecular dynamics — Simulating atoms moving</h1></div></header><p>DFT is extremely useful for electronic structure and energies, but a relaxed structure alone cannot tell you how a material evolves over time.</p>
+<p>For that, we use molecular dynamics, or MD.</p>
+<h2>12.1 How MD works</h2>
+<p>MD calculates forces and propagates atomic positions through time.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><msub><mi>m</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">F_i=m_i a_i</annotation></semantics></math></span></p>
+<pre><code class="language-text">Initial atomic positions
+          │
+          ▼
+Calculate forces
+          │
+          ▼
+Calculate accelerations
+          │
+          ▼
+Update velocities
+          │
+          ▼
+Update positions
+          │
+          ▼
+Advance time and repeat
+</code></pre>
+<p>An atomistic simulation produces a trajectory containing the changing positions of atoms.</p>
+<h2>12.2 Types of molecular dynamics</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Force calculation</th>
+<th>Typical capability</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Classical MD</td>
+<td>Analytical force fields</td>
+<td>Large atomistic systems</td>
+</tr>
+<tr>
+<td>Ab initio MD</td>
+<td>DFT calculations</td>
+<td>Electronic changes and chemistry</td>
+</tr>
+<tr>
+<td>Reactive MD</td>
+<td>Reactive force fields</td>
+<td>Selected bond-breaking processes</td>
+</tr>
+<tr>
+<td>Machine-learning MD</td>
+<td>Learned interatomic potentials</td>
+<td>Larger systems with potentially near-DFT accuracy</td>
+</tr>
+</tbody></table></div>
+<h2>12.3 What MD helps predict</h2>
+<ul>
+<li>Diffusion coefficients</li>
+<li>Ionic conductivity</li>
+<li>Thermal expansion</li>
+<li>Melting behavior</li>
+<li>Mechanical deformation</li>
+<li>Fracture mechanisms</li>
+<li>Polymer chain behavior</li>
+<li>Interfacial stability</li>
+<li>Liquid electrolyte structure</li>
+</ul>
+<p>For a battery material, one could examine lithium movement at different temperatures.</p>
+<p>The mean squared displacement can be used to estimate a diffusion coefficient.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mrow><mo stretchy="false">⟨</mo><mi mathvariant="normal">∣</mi><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo stretchy="false">⟩</mo></mrow><mrow><mn>2</mn><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">D=\lim_{t\rightarrow\infty}
+\frac{\langle |r(t)-r(0)|^2\rangle}{2dt}</annotation></semantics></math></span></p>
+<p>Where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> is the dimensionality of diffusion.</p>
+<h2>12.4 MD software</h2>
+<ul>
+<li><a href="https://www.lammps.org/">LAMMPS</a></li>
+<li><a href="https://www.gromacs.org/">GROMACS</a></li>
+<li><a href="https://openmm.org/">OpenMM</a></li>
+<li>CP2K</li>
+<li>ASE</li>
+<li>VASP</li>
+</ul>
+</article><article hidden><header><div><small>CHAPTER 13 / 32</small><h1>Machine-learning interatomic potentials</h1></div></header><p>This is an important part of modern computational materials science.</p>
+<p>DFT can be expensive because it repeatedly solves an electronic structure problem.</p>
+<p>An ML model can learn to predict energies and forces from atomic arrangements.</p>
+<h2>13.1 Training process</h2>
+<pre><code class="language-text">Generate atomic configurations
+              │
+              ▼
+Run DFT calculations
+              │
+              ▼
+Collect energies, forces and stresses
+              │
+              ▼
+Train neural network
+              │
+              ▼
+Validate against unseen calculations
+              │
+              ▼
+Run accelerated atomistic simulations
+</code></pre>
+<p>The model learns a function:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>Z</mi><mo separator="true">,</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E=f_\theta(Z,R)</annotation></semantics></math></span></p>
+<p>Where:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> represents atomic identities.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> represents atomic coordinates.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span> represents learned parameters.</li>
+</ul>
+<p>Forces can be derived from the learned energy.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><msub><mi mathvariant="normal">∇</mi><mi>i</mi></msub><mi>E</mi></mrow><annotation encoding="application/x-tex">F_i=-\nabla_i E</annotation></semantics></math></span></p>
+<h2>13.2 Important models</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MACE</td>
+<td>Equivariant interatomic potentials</td>
+</tr>
+<tr>
+<td>NequIP</td>
+<td>Equivariant neural networks</td>
+</tr>
+<tr>
+<td>CHGNet</td>
+<td>Materials energetics and magnetic information</td>
+</tr>
+<tr>
+<td>M3GNet</td>
+<td>General-purpose materials potentials</td>
+</tr>
+<tr>
+<td>MatterSim</td>
+<td>Atomistic simulations across conditions</td>
+</tr>
+<tr>
+<td>SevenNet</td>
+<td>Equivariant interatomic potentials</td>
+</tr>
+<tr>
+<td>DeePMD</td>
+<td>Large-scale neural molecular dynamics</td>
+</tr>
+</tbody></table></div>
+<p>These models accelerate many atomistic calculations.</p>
+<p>Their accuracy depends on the training distribution. Predictions involving unfamiliar chemical environments, surfaces, unusual oxidation states and reaction intermediates require independent validation.</p>
+</article><article hidden><header><div><small>CHAPTER 14 / 32</small><h1>Multiscale materials modeling</h1></div></header><p>A real material contains far more atoms than a conventional DFT simulation can represent.</p>
+<p>Scientists therefore use different models at different length and time scales.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Scale</th>
+<th>Method</th>
+<th>What it models</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Electrons</td>
+<td>DFT</td>
+<td>Chemical bonding and electronic structure</td>
+</tr>
+<tr>
+<td>Atoms</td>
+<td>Molecular dynamics</td>
+<td>Atomic motion</td>
+</tr>
+<tr>
+<td>Atomic events</td>
+<td>Kinetic Monte Carlo</td>
+<td>Diffusion and rare events</td>
+</tr>
+<tr>
+<td>Nanometers</td>
+<td>Atomistic and mesoscale models</td>
+<td>Interfaces and defects</td>
+</tr>
+<tr>
+<td>Micrometers</td>
+<td>Phase-field modeling</td>
+<td>Grain growth and phase evolution</td>
+</tr>
+<tr>
+<td>Millimeters</td>
+<td>Finite element analysis</td>
+<td>Stress and heat transport</td>
+</tr>
+<tr>
+<td>Centimeters</td>
+<td>Device simulation</td>
+<td>Battery cells and components</td>
+</tr>
+<tr>
+<td>Meters</td>
+<td>CFD and process simulation</td>
+<td>Industrial equipment</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">Electrons
+    │ DFT
+    ▼
+Atoms
+    │ Molecular dynamics
+    ▼
+Particles and interfaces
+    │ Phase-field models
+    ▼
+Microstructure
+    │ Continuum mechanics
+    ▼
+Components
+    │ Device simulation
+    ▼
+Finished product
+    │ Process engineering
+    ▼
+Manufacturing plant
+</code></pre>
+<h2>14.1 Phase-field modeling</h2>
+<p>Phase-field models simulate how material structures evolve.</p>
+<p>Applications include:</p>
+<ul>
+<li>Grain growth</li>
+<li>Solidification</li>
+<li>Phase separation</li>
+<li>Dendrite formation</li>
+<li>Precipitation</li>
+<li>Battery particle transformations</li>
+</ul>
+<h2>14.2 Finite element analysis</h2>
+<p>FEA divides a physical component into smaller numerical elements.</p>
+<p>It can estimate:</p>
+<ul>
+<li>Mechanical stress</li>
+<li>Thermal gradients</li>
+<li>Crack propagation</li>
+<li>Deformation</li>
+<li>Electromagnetic fields</li>
+</ul>
+<h2>14.3 Computational fluid dynamics</h2>
+<p>CFD models fluid flow, heat transfer and related transport processes.</p>
+<p>In manufacturing, it can help design:</p>
+<ul>
+<li>Chemical reactors</li>
+<li>Spray dryers</li>
+<li>Furnaces</li>
+<li>Mixing tanks</li>
+<li>Cooling systems</li>
+<li>Coating processes</li>
+</ul>
+<p>A material that performs well at the atomic scale can still fail at the component scale because of poor thermal management or mechanical design.</p>
+</article><article hidden><header><div><small>CHAPTER 15 / 32</small><h1>How new candidate materials are generated</h1></div></header><p>There are several approaches.</p>
+<h2>15.1 Element substitution</h2>
+<p>Start with an existing material.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">LiFePO_4</annotation></semantics></math></span></p>
+<p>Replace some iron with manganese.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mi>F</mi><msub><mi>e</mi><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow></msub><mi>M</mi><msub><mi>n</mi><mi>x</mi></msub><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">LiFe_{1-x}Mn_xPO_4</annotation></semantics></math></span></p>
+<p>Evaluate different compositions.</p>
+<pre><code class="language-text">LiFePO₄
+   │
+   ├── LiFe₀.₉Mn₀.₁PO₄
+   ├── LiFe₀.₇Mn₀.₃PO₄
+   ├── LiFe₀.₅Mn₀.₅PO₄
+   ├── LiFe₀.₃Mn₀.₇PO₄
+   └── LiMnPO₄
+</code></pre>
+<p>Each composition can also have different atomic arrangements and defect populations.</p>
+<h2>15.2 Crystal structure prediction</h2>
+<p>Given a composition, search for low-energy atomic arrangements.</p>
+<p>Methods include:</p>
+<ul>
+<li>Evolutionary algorithms</li>
+<li>Random structure searching</li>
+<li>Particle swarm optimization</li>
+<li>Basin hopping</li>
+<li>Generative neural networks</li>
+</ul>
+<p>Relevant tools include USPEX, AIRSS and CALYPSO.</p>
+<h2>15.3 High-throughput computational screening</h2>
+<p>An illustrative campaign might look like:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th align="right">Remaining candidates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Generated compositions</td>
+<td align="right">1,000,000</td>
+</tr>
+<tr>
+<td>Chemical feasibility filters</td>
+<td align="right">200,000</td>
+</tr>
+<tr>
+<td>ML property screening</td>
+<td align="right">20,000</td>
+</tr>
+<tr>
+<td>Structure relaxation</td>
+<td align="right">5,000</td>
+</tr>
+<tr>
+<td>DFT verification</td>
+<td align="right">500</td>
+</tr>
+<tr>
+<td>Advanced simulations</td>
+<td align="right">100</td>
+</tr>
+<tr>
+<td>Synthesis planning</td>
+<td align="right">30</td>
+</tr>
+<tr>
+<td>Experimental synthesis</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>Pilot candidates</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>Commercial product</td>
+<td align="right">1</td>
+</tr>
+</tbody></table></div>
+<p>These are hypothetical numbers illustrating the screening process.</p>
+<h2>15.4 Inverse materials design</h2>
+<p>Traditional forward prediction asks:</p>
+<blockquote>
+<p>Given this material, what properties will it have?</p>
+</blockquote>
+<p>Inverse design asks:</p>
+<blockquote>
+<p>Given these desired properties, which material should I create?</p>
+</blockquote>
+<p>Mathematically:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>x</mi></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x^*=\arg\max_x f(x)</annotation></semantics></math></span></p>
+<p>Subject to constraints involving:</p>
+<ul>
+<li>Stability</li>
+<li>Cost</li>
+<li>Toxicity</li>
+<li>Element availability</li>
+<li>Manufacturability</li>
+<li>Performance</li>
+</ul>
+<p>Generative materials models such as MatterGen and DiffCSP are examples of research in this direction.</p>
+</article><article hidden><header><div><small>CHAPTER 16 / 32</small><h1>Synthesis — Turning a computational prediction into physical matter</h1></div></header><p>This is where computational discovery meets experimental chemistry.</p>
+<p>Suppose your simulation identifies a promising material.</p>
+<p>You have its chemical formula, predicted structure and calculated properties.</p>
+<p>You still need to determine:</p>
+<ul>
+<li>Which starting chemicals to purchase.</li>
+<li>How to combine them.</li>
+<li>Which reaction pathway to use.</li>
+<li>How much energy to supply.</li>
+<li>Which atmosphere is required.</li>
+<li>How to control particle size.</li>
+<li>How to avoid impurities.</li>
+<li>How to obtain the desired crystal phase.</li>
+</ul>
+<p>This is known as <strong>synthesis planning and process development</strong>.</p>
+<h2>16.1 What is a precursor?</h2>
+<p>A precursor is a starting chemical used to create the target material.</p>
+<p>For LiFePO₄, potential starting materials include:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Precursor</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lithium carbonate</td>
+<td>Lithium source</td>
+</tr>
+<tr>
+<td>Lithium hydroxide</td>
+<td>Alternative lithium source</td>
+</tr>
+<tr>
+<td>Iron phosphate</td>
+<td>Iron and phosphate source</td>
+</tr>
+<tr>
+<td>Iron oxalate</td>
+<td>Alternative iron source</td>
+</tr>
+<tr>
+<td>Ammonium phosphate</td>
+<td>Alternative phosphate source</td>
+</tr>
+<tr>
+<td>Glucose or sucrose</td>
+<td>Carbon source and potential reducing contribution</td>
+</tr>
+</tbody></table></div>
+<p>The choice of precursors affects purity, reaction temperature, cost, particle morphology and waste generation.</p>
+</article><article hidden><header><div><small>CHAPTER 17 / 32</small><h1>Major materials synthesis techniques</h1></div></header><h2>17.1 Solid-state synthesis</h2>
+<p>One of the most common methods for producing inorganic materials.</p>
+<pre><code class="language-text">Solid precursor powders
+          │
+          ▼
+Weigh and mix
+          │
+          ▼
+Grind or mill
+          │
+          ▼
+Heat in furnace
+          │
+          ▼
+Atomic diffusion and reaction
+          │
+          ▼
+New crystalline material
+          │
+          ▼
+Cool, grind and classify
+</code></pre>
+<p>When heated, atoms move through the solids and react at interfaces.</p>
+<p>Applications:</p>
+<ul>
+<li>Battery cathodes</li>
+<li>Ceramics</li>
+<li>Metal oxides</li>
+<li>Magnetic materials</li>
+<li>Phosphors</li>
+</ul>
+<p>Advantages include simple equipment and scalability.</p>
+<p>Challenges include incomplete reactions, high energy consumption and uneven particle distributions.</p>
+<h2>17.2 Sol-gel synthesis</h2>
+<p>Starting chemicals are dissolved or dispersed in a liquid.</p>
+<p>Chemical reactions create an interconnected network, which is subsequently dried and heat-treated.</p>
+<pre><code class="language-text">Chemical precursors
+        ↓
+      Solution
+        ↓
+       Sol
+        ↓
+       Gel
+        ↓
+      Drying
+        ↓
+   Heat treatment
+        ↓
+   Final material
+</code></pre>
+<p>Useful for achieving homogeneous compositions and fine particles.</p>
+<p>Applications include coatings, ceramics, catalysts and optical materials.</p>
+<h2>17.3 Hydrothermal synthesis</h2>
+<p>Chemical precursors react in a heated aqueous environment inside a pressure-rated reactor.</p>
+<p>This allows crystals to nucleate and grow under controlled conditions.</p>
+<p>Applications include:</p>
+<ul>
+<li>Nanoparticles</li>
+<li>Metal oxides</li>
+<li>Zeolites</li>
+<li>Battery materials</li>
+<li>Specialty crystals</li>
+</ul>
+<h2>17.4 Coprecipitation</h2>
+<p>Multiple dissolved metal ions are precipitated together to form a solid precursor.</p>
+<pre><code class="language-text">Metal salt solutions
+          ↓
+Controlled precipitation
+          ↓
+Mixed solid precursor
+          ↓
+Filtration and washing
+          ↓
+Drying
+          ↓
+Further chemical reaction
+</code></pre>
+<p>This is particularly important for multimetal battery cathode precursors.</p>
+<h2>17.5 Chemical vapor deposition — CVD</h2>
+<p>Gaseous precursors react or decompose on a substrate to form a solid film.</p>
+<p>Used for:</p>
+<ul>
+<li>Semiconductor films</li>
+<li>Graphene</li>
+<li>Protective coatings</li>
+<li>Diamond films</li>
+<li>Electronic materials</li>
+</ul>
+<h2>17.6 Physical vapor deposition — PVD</h2>
+<p>A source material is physically vaporized or sputtered and deposited onto another surface.</p>
+<p>Used for:</p>
+<ul>
+<li>Metal coatings</li>
+<li>Optical coatings</li>
+<li>Semiconductor fabrication</li>
+<li>Wear-resistant films</li>
+</ul>
+<h2>17.7 Atomic layer deposition — ALD</h2>
+<p>Sequential, self-limiting surface reactions deposit extremely thin layers with precise thickness control.</p>
+<p>Applications include semiconductor devices and protective surface coatings.</p>
+<h2>17.8 Melt processing</h2>
+<p>Raw materials are melted, mixed and solidified.</p>
+<p>Applications include:</p>
+<ul>
+<li>Steel</li>
+<li>Aluminum alloys</li>
+<li>Glass</li>
+<li>Many thermoplastic products</li>
+</ul>
+<p>The cooling rate and heat-treatment history strongly influence the resulting microstructure.</p>
+<h2>17.9 Polymerization</h2>
+<p>Monomers chemically react to form long molecular chains.</p>
+<p>For example:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>C</mi><msub><mi>H</mi><mn>2</mn></msub><mo>=</mo><mi>C</mi><msub><mi>H</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>→</mo><mo stretchy="false">(</mo><mo>−</mo><mi>C</mi><msub><mi>H</mi><mn>2</mn></msub><mo>−</mo><mi>C</mi><msub><mi>H</mi><mn>2</mn></msub><mo>−</mo><msub><mo stretchy="false">)</mo><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">n(CH_2=CH_2)\rightarrow(-CH_2-CH_2-)_n</annotation></semantics></math></span></p>
+<p>Ethylene becomes polyethylene.</p>
+<p>Important design variables include:</p>
+<ul>
+<li>Molecular weight</li>
+<li>Molecular weight distribution</li>
+<li>Branching</li>
+<li>Crosslink density</li>
+<li>Chain alignment</li>
+<li>Crystallinity</li>
+<li>Copolymer composition</li>
+</ul>
+</article><article hidden><header><div><small>CHAPTER 18 / 32</small><h1>Complete case study — How lithium iron phosphate is manufactured</h1></div></header><p>This is where everything discussed so far comes together.</p>
+<h2>18.1 Why LiFePO₄ works</h2>
+<p>LFP has an olivine crystal structure.</p>
+<p>During charging:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>→</mo><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>+</mo><mi>L</mi><msup><mi>i</mi><mo>+</mo></msup><mo>+</mo><msup><mi>e</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">LiFePO_4\rightarrow FePO_4+Li^++e^-</annotation></semantics></math></span></p>
+<p>During discharging:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>+</mo><mi>L</mi><msup><mi>i</mi><mo>+</mo></msup><mo>+</mo><msup><mi>e</mi><mo>−</mo></msup><mo>→</mo><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">FePO_4+Li^++e^-\rightarrow LiFePO_4</annotation></semantics></math></span></p>
+<p>Lithium moves through the electrolyte, while electrons move through the external circuit.</p>
+<p>The original foundational work on phospho-olivine battery cathodes was published by Padhi, Nanjundaswamy and Goodenough in 1997. <a href="https://iopscience.iop.org/article/10.1149/1.1837571/meta">Phospho-olivines as Positive-Electrode Materials for Rechargeable Lithium Batteries</a></p>
+<h2>18.2 Calculating theoretical capacity</h2>
+<p>The molar mass of LiFePO₄ is approximately:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th align="right">Mass contribution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Li</td>
+<td align="right">6.94 g/mol</td>
+</tr>
+<tr>
+<td>Fe</td>
+<td align="right">55.85 g/mol</td>
+</tr>
+<tr>
+<td>P</td>
+<td align="right">30.97 g/mol</td>
+</tr>
+<tr>
+<td>O₄</td>
+<td align="right">64.00 g/mol</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>157.76 g/mol</strong></td>
+</tr>
+</tbody></table></div>
+<p>One electron is transferred per formula unit.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mi>F</mi></mrow><mrow><mn>3.6</mn><mi>M</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Q=\frac{nF}{3.6M}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><mn>96485</mn><mrow><mn>3.6</mn><mo>×</mo><mn>157.76</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">Q=\frac{96485}{3.6\times157.76}</annotation></semantics></math></span></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>Q</mi><mo>≈</mo><mn>169.9</mn><mtext> </mtext><mi>m</mi><mi>A</mi><mi>h</mi><mi mathvariant="normal">/</mi><mi>g</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{Q\approx169.9\ mAh/g}</annotation></semantics></math></span></p>
+<p>At an approximate cathode potential of 3.45 V:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>169.9</mn><mo>×</mo><mn>3.45</mn><mo>≈</mo><mn>586</mn><mtext> </mtext><mi>W</mi><mi>h</mi><mi mathvariant="normal">/</mi><mi>k</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">169.9\times3.45\approx586\ Wh/kg</annotation></semantics></math></span></p>
+<p>This is a theoretical active-material energy value relative to lithium metal. A complete battery has significantly lower specific energy because of the anode, electrolyte, current collectors, separator, packaging and other components.</p>
+<p>This calculation also exposes a fundamental design limit. Conventional one-electron LFP cannot deliver the earlier hypothetical target of 180 mAh/g through its standard reversible reaction.</p>
+<p>You would need to reconsider the chemistry or the design target.</p>
+<h2>18.3 Industrial manufacturing flow</h2>
+<p>A representative solid-state carbon-coated LFP production route looks like this.</p>
+<pre><code class="language-text">Lithium carbonate ─────┐
+                       │
+Iron phosphate ────────┼──► Raw material inspection
+                       │             │
+Carbon precursor ──────┘             ▼
+                              Weighing and dosing
+                                     │
+                                     ▼
+                               Slurry mixing
+                                     │
+                                     ▼
+                               Wet milling
+                                     │
+                                     ▼
+                               Spray drying
+                                     │
+                                     ▼
+                            Thermal processing
+                                     │
+                                     ▼
+                             Controlled cooling
+                                     │
+                                     ▼
+                           Crushing and milling
+                                     │
+                                     ▼
+                            Particle classification
+                                     │
+                                     ▼
+                           Magnetic contaminant
+                                  removal
+                                     │
+                                     ▼
+                              Quality control
+                                     │
+                                     ▼
+                             LFP/C cathode powder
+                                     │
+                                     ▼
+                              Packaging
+</code></pre>
+<p>Published manufacturing examples describe combinations of grinding, spray drying and high-temperature processing. Individual manufacturers use different formulations and process conditions. <a href="https://patents.google.com/patent/CN118894513A/en">Example LFP production patent</a></p>
+<h3>Stage 1 — Raw material inspection</h3>
+<p>The manufacturer checks:</p>
+<ul>
+<li>Chemical purity</li>
+<li>Moisture content</li>
+<li>Iron and lithium content</li>
+<li>Particle size</li>
+<li>Metallic contaminants</li>
+<li>Batch consistency</li>
+</ul>
+<p>Even small impurities can affect electrochemical performance.</p>
+<h3>Stage 2 — Weighing and dosing</h3>
+<p>The manufacturer calculates the required ratios of raw materials.</p>
+<p>The ideal compound requires:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>i</mi><mo>:</mo><mi>F</mi><mi>e</mi><mo>:</mo><mi>P</mi><mo>=</mo><mn>1</mn><mo>:</mo><mn>1</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Li:Fe:P=1:1:1</annotation></semantics></math></span></p>
+<p>Actual dosing accounts for precursor purity, hydration, process losses and formulation requirements.</p>
+<h3>Stage 3 — Mixing and milling</h3>
+<p>Raw materials are mixed into a slurry in a representative wet-processing route.</p>
+<p>Milling reduces particle size and improves contact between the precursor particles.</p>
+<p>Smaller diffusion distances can improve the completeness of subsequent solid-state reactions.</p>
+<p>Equipment may include:</p>
+<ul>
+<li>Mixing tanks</li>
+<li>Bead mills</li>
+<li>Ball mills</li>
+<li>Slurry pumps</li>
+<li>Filtration systems</li>
+</ul>
+<h3>Stage 4 — Spray drying</h3>
+<p>The slurry is atomized into fine droplets.</p>
+<p>Solvent evaporates, leaving composite precursor granules.</p>
+<pre><code class="language-text">Liquid slurry
+     │
+     ▼
+   Nozzle
+  · · · · ·
+ · · · · · ·    Heated drying gas
+  · · · · ·
+     │
+     ▼
+ Dry granules
+</code></pre>
+<p>Spray drying helps control powder handling, mixing uniformity and secondary particle morphology.</p>
+<h3>Stage 5 — Thermal processing</h3>
+<p>The dried material passes through a controlled-atmosphere furnace.</p>
+<p>Several processes occur:</p>
+<ul>
+<li>Precursors decompose.</li>
+<li>Chemical reactions occur.</li>
+<li>Iron oxidation state is controlled.</li>
+<li>Atoms diffuse.</li>
+<li>The olivine crystal structure forms.</li>
+<li>The carbon precursor carbonizes.</li>
+<li>Crystallites grow.</li>
+</ul>
+<p>A simplified idealized chemical mass balance using elemental carbon as the reducing equivalent is:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>+</mo><mi>L</mi><msub><mi>i</mi><mn>2</mn></msub><mi>C</mi><msub><mi>O</mi><mn>3</mn></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><mo>→</mo><mn>2</mn><mi>L</mi><mi>i</mi><mi>F</mi><mi>e</mi><mi>P</mi><msub><mi>O</mi><mn>4</mn></msub><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>C</mi><msub><mi>O</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">2FePO_4+Li_2CO_3+\frac{1}{2}C
+\rightarrow2LiFePO_4+\frac{3}{2}CO_2</annotation></semantics></math></span></p>
+<p>Actual industrial reactions involving organic carbon precursors are more complex and produce different gaseous species as well as residual carbon.</p>
+<h3>Stage 6 — Carbon coating</h3>
+<p>LFP has limited intrinsic electronic conductivity.</p>
+<p>A conductive carbon network helps electrons reach the active material.</p>
+<pre><code class="language-text">          Carbon coating
+        ┌────────────────┐
+        │                │
+        │   LiFePO₄      │
+        │    particle    │
+        │                │
+        └────────────────┘
+</code></pre>
+<p>The coating must balance conductivity, active-material content and particle packing.</p>
+<p>This is an example of a material whose commercial performance depends heavily on engineering its surfaces and microstructure.</p>
+<h3>Stage 7 — Cooling and finishing</h3>
+<p>After thermal treatment, powder is cooled under controlled conditions.</p>
+<p>It is then processed through equipment such as:</p>
+<ul>
+<li>Crushers</li>
+<li>Jet mills</li>
+<li>Classifiers</li>
+<li>Sieves</li>
+<li>Magnetic separators</li>
+</ul>
+<p>The objective is a consistent powder with appropriate particle size, purity, density and electrochemical performance.</p>
+<h3>Stage 8 — Quality control</h3>
+<p>Each batch is tested against a product specification.</p>
+<p>Only qualified batches are released for electrode manufacturing.</p>
+</article><article hidden><header><div><small>CHAPTER 19 / 32</small><h1>How much raw material is required to manufacture one tonne of LFP?</h1></div></header><p>We can calculate a theoretical material balance.</p>
+<p>The target is 1,000 kg of pure LiFePO₄.</p>
+<p>Based on the idealized reaction above:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th align="right">Theoretical requirement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Anhydrous FePO₄</td>
+<td align="right">956 kg</td>
+</tr>
+<tr>
+<td>Li₂CO₃</td>
+<td align="right">234 kg</td>
+</tr>
+<tr>
+<td>Carbon reducing equivalent</td>
+<td align="right">19 kg</td>
+</tr>
+<tr>
+<td><strong>Total input</strong></td>
+<td align="right"><strong>1,209 kg</strong></td>
+</tr>
+</tbody></table></div>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th align="right">Theoretical quantity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LiFePO₄</td>
+<td align="right">1,000 kg</td>
+</tr>
+<tr>
+<td>CO₂</td>
+<td align="right">209 kg</td>
+</tr>
+</tbody></table></div>
+<p>This is a simplified stoichiometric mass balance assuming complete conversion.</p>
+<p>An actual factory must additionally account for:</p>
+<ul>
+<li>Residual carbon coating</li>
+<li>Hydrated precursors</li>
+<li>Organic precursor decomposition</li>
+<li>Solvents</li>
+<li>Process gases</li>
+<li>Material losses</li>
+<li>Rejected batches</li>
+<li>Recycling</li>
+<li>Actual conversion yield</li>
+</ul>
+<p>This is how chemistry begins transitioning into chemical engineering and manufacturing economics.</p>
+</article><article hidden><header><div><small>CHAPTER 20 / 32</small><h1>Material characterization — How do you know what you made?</h1></div></header><p>After synthesis, a scientist has a physical powder, film, crystal or component.</p>
+<p>The next question is whether it has the intended composition, structure and properties.</p>
+<p>There is no single instrument that answers everything.</p>
+<h2>20.1 Characterization techniques</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Full name</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>XRD</td>
+<td>X-ray diffraction</td>
+<td>Crystal structure and phases</td>
+</tr>
+<tr>
+<td>SEM</td>
+<td>Scanning electron microscopy</td>
+<td>Surface morphology</td>
+</tr>
+<tr>
+<td>TEM</td>
+<td>Transmission electron microscopy</td>
+<td>Nanoscale internal structure</td>
+</tr>
+<tr>
+<td>EDS</td>
+<td>Energy-dispersive X-ray spectroscopy</td>
+<td>Local elemental composition</td>
+</tr>
+<tr>
+<td>XPS</td>
+<td>X-ray photoelectron spectroscopy</td>
+<td>Surface chemistry and oxidation states</td>
+</tr>
+<tr>
+<td>ICP-OES</td>
+<td>Optical emission spectroscopy using plasma</td>
+<td>Bulk elemental concentrations</td>
+</tr>
+<tr>
+<td>ICP-MS</td>
+<td>Mass spectrometry using plasma</td>
+<td>Trace elemental concentrations</td>
+</tr>
+<tr>
+<td>FTIR</td>
+<td>Fourier-transform infrared spectroscopy</td>
+<td>Vibrational modes and chemical groups</td>
+</tr>
+<tr>
+<td>Raman</td>
+<td>Raman spectroscopy</td>
+<td>Vibrations, bonding and carbon structure</td>
+</tr>
+<tr>
+<td>NMR</td>
+<td>Nuclear magnetic resonance</td>
+<td>Local chemical environments</td>
+</tr>
+<tr>
+<td>BET</td>
+<td>Gas adsorption analysis</td>
+<td>Specific surface area</td>
+</tr>
+<tr>
+<td>TGA</td>
+<td>Thermogravimetric analysis</td>
+<td>Mass changes with temperature</td>
+</tr>
+<tr>
+<td>DSC</td>
+<td>Differential scanning calorimetry</td>
+<td>Thermal events and transitions</td>
+</tr>
+<tr>
+<td>AFM</td>
+<td>Atomic force microscopy</td>
+<td>Surface topography and local properties</td>
+</tr>
+<tr>
+<td>UV-Vis</td>
+<td>Ultraviolet-visible spectroscopy</td>
+<td>Optical absorption</td>
+</tr>
+<tr>
+<td>EIS</td>
+<td>Electrochemical impedance spectroscopy</td>
+<td>Frequency-dependent electrochemical response</td>
+</tr>
+<tr>
+<td>Laser diffraction</td>
+<td>Particle sizing</td>
+<td>Particle size distribution</td>
+</tr>
+</tbody></table></div>
+<h2>20.2 XRD — Did we make the correct crystal?</h2>
+<p>X-rays interact with regularly arranged atoms.</p>
+<p>Constructive diffraction occurs according to Bragg&#39;s law.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\lambda=2d\sin\theta</annotation></semantics></math></span></p>
+<p>The instrument produces an intensity-versus-angle pattern.</p>
+<pre><code class="language-text">Intensity
+   │
+   │            │
+   │       │    │       │
+   │   │   │    │  │    │     │
+   │   │   │    │  │    │  │  │
+   └──────────────────────────────
+               2θ
+</code></pre>
+<p>By comparing measured and calculated patterns, a scientist can investigate:</p>
+<ul>
+<li>Crystal phase</li>
+<li>Lattice parameters</li>
+<li>Crystalline impurities</li>
+<li>Preferred orientation</li>
+<li>Crystallite size and strain</li>
+<li>Phase fractions through appropriate refinement</li>
+</ul>
+<p>For LFP, XRD helps determine whether the desired olivine phase formed.</p>
+<h2>20.3 SEM — What do the particles look like?</h2>
+<p>SEM uses an electron beam to image material surfaces.</p>
+<p>It can help determine:</p>
+<ul>
+<li>Particle morphology</li>
+<li>Agglomeration</li>
+<li>Surface cracks</li>
+<li>Approximate particle dimensions</li>
+<li>Electrode coating uniformity</li>
+</ul>
+<p>Two LFP samples may have similar crystal structures but substantially different particle morphologies.</p>
+<p>Their charging performance can consequently differ.</p>
+<h2>20.4 TEM — What happens at the nanoscale?</h2>
+<p>TEM allows investigation of:</p>
+<ul>
+<li>Crystal lattice fringes</li>
+<li>Nanoscale defects</li>
+<li>Particle interfaces</li>
+<li>Carbon coating thickness</li>
+<li>Internal microstructure</li>
+</ul>
+<p>It can be particularly useful when optimizing carbon-coated battery particles.</p>
+<h2>20.5 XPS — What chemical states are present?</h2>
+<p>XPS measures the binding energies of emitted photoelectrons.</p>
+<p>For LFP, it can help investigate:</p>
+<ul>
+<li>Surface Fe²⁺ and Fe³⁺ contributions</li>
+<li>Surface oxidation</li>
+<li>Carbon chemistry</li>
+<li>Surface contamination</li>
+<li>Surface reaction products</li>
+</ul>
+<p>Its surface sensitivity means it cannot independently establish the composition of the full bulk material.</p>
+<h2>20.6 ICP-OES — Did we achieve the correct composition?</h2>
+<p>A prepared sample is analyzed to quantify elemental concentrations.</p>
+<p>For LFP, the scientist may verify:</p>
+<ul>
+<li>Lithium concentration</li>
+<li>Iron concentration</li>
+<li>Phosphorus concentration</li>
+<li>Trace impurities</li>
+</ul>
+<p>This provides a different kind of information from diffraction.</p>
+<p>A sample could have the desired elemental composition yet contain multiple incorrect crystalline phases.</p>
+<h2>20.7 Raman spectroscopy</h2>
+<p>Raman spectroscopy measures vibrational information through inelastic light scattering.</p>
+<p>For carbon-coated LFP, it can help examine:</p>
+<ul>
+<li>Phosphate vibrations</li>
+<li>Carbon D and G bands</li>
+<li>Carbon disorder</li>
+<li>Some secondary phases</li>
+<li>Local structural variations</li>
+</ul>
+</article><article hidden><header><div><small>CHAPTER 21 / 32</small><h1>Functional testing — Does the material actually work?</h1></div></header><p>Structural characterization alone cannot establish commercial performance.</p>
+<p>For a battery material, you must manufacture a test electrode and evaluate electrochemical behavior.</p>
+<h2>21.1 Electrode manufacturing</h2>
+<pre><code class="language-text">LFP active powder
+        +
+Conductive additive
+        +
+Binder
+        +
+Solvent
+        │
+        ▼
+   Slurry mixing
+        │
+        ▼
+Coat aluminum foil
+        │
+        ▼
+      Drying
+        │
+        ▼
+    Calendering
+        │
+        ▼
+ Cut electrode shapes
+        │
+        ▼
+    Cell assembly
+        │
+        ▼
+ Electrochemical testing
+</code></pre>
+<p>Calendering compresses the coated electrode using rollers to adjust density, contact and porosity.</p>
+<p>Industrial battery production uses continuous roll-to-roll processes for many of these operations. <a href="https://www.energy.gov/sites/default/files/2015/06/f23/es162__tenent_2015_p.pdf">US Department of Energy, Development of Industrially Viable Battery Electrode Coatings</a></p>
+<h2>21.2 Performance measurements</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What it evaluates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Galvanostatic cycling</td>
+<td>Charge and discharge capacity</td>
+</tr>
+<tr>
+<td>Rate capability</td>
+<td>Performance at different currents</td>
+</tr>
+<tr>
+<td>Cycle life</td>
+<td>Degradation over repeated operation</td>
+</tr>
+<tr>
+<td>Coulombic efficiency</td>
+<td>Recovered charge relative to input</td>
+</tr>
+<tr>
+<td>Cyclic voltammetry</td>
+<td>Electrochemical reaction behavior</td>
+</tr>
+<tr>
+<td>EIS</td>
+<td>Resistive and transport processes</td>
+</tr>
+<tr>
+<td>GITT</td>
+<td>Apparent chemical diffusion behavior</td>
+</tr>
+<tr>
+<td>Thermal testing</td>
+<td>Response to elevated temperature</td>
+</tr>
+<tr>
+<td>Full-cell testing</td>
+<td>Performance in a realistic battery configuration</td>
+</tr>
+</tbody></table></div>
+<p>For example, a hypothetical candidate might produce:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th align="right">Calculated or experimental result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Calculated theoretical capacity</td>
+<td align="right">169.9 mAh/g</td>
+</tr>
+<tr>
+<td>Measured low-rate capacity</td>
+<td align="right">158 mAh/g</td>
+</tr>
+<tr>
+<td>Measured 5C capacity</td>
+<td align="right">125 mAh/g</td>
+</tr>
+<tr>
+<td>Capacity after 1,000 cycles</td>
+<td align="right">145 mAh/g</td>
+</tr>
+</tbody></table></div>
+<p>The measured numbers here are illustrative.</p>
+<p>A scientist would investigate why practical capacity falls below the theoretical limit.</p>
+<p>Possible explanations include:</p>
+<ul>
+<li>Inactive impurities</li>
+<li>Poor electronic connectivity</li>
+<li>Blocked lithium diffusion</li>
+<li>Incomplete utilization</li>
+<li>Surface reactions</li>
+<li>Electrode formulation</li>
+<li>Excessive particle size</li>
+<li>Testing conditions</li>
+</ul>
+</article><article hidden><header><div><small>CHAPTER 22 / 32</small><h1>The experimental optimization loop</h1></div></header><p>Suppose the first synthesized material has poor fast-charging performance.</p>
+<p>An experimental scientist develops hypotheses.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Possible explanation</th>
+<th>Follow-up technique</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low capacity</td>
+<td>Incorrect phase</td>
+<td>XRD</td>
+</tr>
+<tr>
+<td>Poor rate capability</td>
+<td>Large particles</td>
+<td>SEM, particle sizing</td>
+</tr>
+<tr>
+<td>High resistance</td>
+<td>Poor carbon connectivity</td>
+<td>EIS, microscopy</td>
+</tr>
+<tr>
+<td>Unexpected oxidation</td>
+<td>Surface degradation</td>
+<td>XPS</td>
+</tr>
+<tr>
+<td>Rapid capacity fading</td>
+<td>Structural damage</td>
+<td>Post-cycle XRD and TEM</td>
+</tr>
+<tr>
+<td>Batch variability</td>
+<td>Precursor inconsistency</td>
+<td>ICP-OES and process analysis</td>
+</tr>
+</tbody></table></div>
+<p>Then they modify the synthesis process.</p>
+<p>Potential variables include:</p>
+<ul>
+<li>Precursor choice</li>
+<li>Composition</li>
+<li>Milling duration</li>
+<li>Particle size</li>
+<li>Heating profile</li>
+<li>Residence time</li>
+<li>Atmosphere</li>
+<li>Carbon content</li>
+<li>Cooling rate</li>
+<li>Electrode porosity</li>
+</ul>
+<p>The complete loop becomes:</p>
+<pre><code class="language-text">       Hypothesis
+           │
+           ▼
+    Design experiment
+           │
+           ▼
+       Synthesize
+           │
+           ▼
+      Characterize
+           │
+           ▼
+   Measure performance
+           │
+           ▼
+   Identify failure mode
+           │
+           ▼
+     Update hypothesis
+           │
+           └──────────► Repeat
+</code></pre>
+<p>This loop can consume a substantial fraction of a materials development program.</p>
+</article><article hidden><header><div><small>CHAPTER 23 / 32</small><h1>Design of experiments and Bayesian optimization</h1></div></header><p>Consider seven experimental variables with five possible values each.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>5</mn><mn>7</mn></msup><mo>=</mo><mn>78</mn><mo separator="true">,</mo><mn>125</mn></mrow><annotation encoding="application/x-tex">5^7=78,125</annotation></semantics></math></span></p>
+<p>Running every possible combination would require 78,125 experiments.</p>
+<p>At a hypothetical cost of ₹2,000 per experiment:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>78</mn><mo separator="true">,</mo><mn>125</mn><mo>×</mo><mn>2</mn><mo separator="true">,</mo><mn>000</mn><mo>=</mo><mtext>₹15.625 crore</mtext></mrow><annotation encoding="application/x-tex">78,125\times2,000
+=\text{₹15.625 crore}</annotation></semantics></math></span></p>
+<p>This makes efficient experimental selection extremely valuable.</p>
+<h2>23.1 Design of experiments — DOE</h2>
+<p>DOE systematically varies experimental parameters to identify:</p>
+<ul>
+<li>Main effects</li>
+<li>Interaction effects</li>
+<li>Important variables</li>
+<li>Sources of variability</li>
+<li>Robust operating regions</li>
+</ul>
+<p>Methods include:</p>
+<ul>
+<li>Factorial designs</li>
+<li>Fractional factorial designs</li>
+<li>Response surface methodology</li>
+<li>Latin hypercube sampling</li>
+</ul>
+<h2>23.2 Bayesian optimization</h2>
+<p>Bayesian optimization builds a model relating experimental inputs to measured performance.</p>
+<pre><code class="language-text">Initial experiments
+        │
+        ▼
+Train predictive model
+        │
+        ▼
+Estimate performance and uncertainty
+        │
+        ▼
+Select informative next experiment
+        │
+        ▼
+Run experiment
+        │
+        ▼
+Update model
+        │
+        └──────────► Repeat
+</code></pre>
+<p>It balances:</p>
+<ul>
+<li><strong>Exploration</strong> — investigating uncertain regions.</li>
+<li><strong>Exploitation</strong> — improving promising regions.</li>
+</ul>
+<p>This is especially useful when experiments are expensive and the number of available measurements is limited.</p>
+</article><article hidden><header><div><small>CHAPTER 24 / 32</small><h1>Scale-up — Going from one gram to thousands of tonnes</h1></div></header><p>A material working in a laboratory does not guarantee successful industrial production.</p>
+<h2>24.1 Development stages</h2>
+<p>Illustrative production scales are:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th align="right">Batch size</th>
+<th>Primary objective</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Discovery</td>
+<td align="right">10 mg–1 g</td>
+<td>Establish existence</td>
+</tr>
+<tr>
+<td>Laboratory validation</td>
+<td align="right">1–100 g</td>
+<td>Demonstrate repeatability</td>
+</tr>
+<tr>
+<td>Process development</td>
+<td align="right">100 g–10 kg</td>
+<td>Optimize synthesis</td>
+</tr>
+<tr>
+<td>Pilot production</td>
+<td align="right">10–1,000 kg</td>
+<td>Validate scalable processing</td>
+</tr>
+<tr>
+<td>Demonstration</td>
+<td align="right">Tonnes</td>
+<td>Validate manufacturing economics</td>
+</tr>
+<tr>
+<td>Commercial production</td>
+<td align="right">Thousands of tonnes/year</td>
+<td>Supply qualified product</td>
+</tr>
+</tbody></table></div>
+<p>Actual scales vary substantially by material and industry.</p>
+<h2>24.2 Why scale-up is difficult</h2>
+<p>Consider heating a small amount of powder versus a large industrial powder bed.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Laboratory</th>
+<th>Factory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Short heat-transfer distances</td>
+<td>Large thermal gradients</td>
+</tr>
+<tr>
+<td>Small mixing vessel</td>
+<td>Complex mixing patterns</td>
+</tr>
+<tr>
+<td>Relatively uniform atmosphere</td>
+<td>Gas transport limitations</td>
+</tr>
+<tr>
+<td>Manual adjustments</td>
+<td>Automated control systems</td>
+</tr>
+<tr>
+<td>Small precursor batches</td>
+<td>Supply-chain variability</td>
+</tr>
+<tr>
+<td>Simple furnace</td>
+<td>Continuous industrial kiln</td>
+</tr>
+</tbody></table></div>
+<p>Heat transfer, gas flow, reaction kinetics and mixing behavior change with equipment geometry.</p>
+<p>This introduces new scientific and engineering problems.</p>
+<h2>24.3 Manufacturing parameters</h2>
+<p>A process engineer monitors:</p>
+<ul>
+<li>Temperature distributions</li>
+<li>Residence time distributions</li>
+<li>Reactor pressure</li>
+<li>Gas composition</li>
+<li>Feed rates</li>
+<li>Slurry viscosity</li>
+<li>Moisture</li>
+<li>Particle size distributions</li>
+<li>Equipment contamination</li>
+<li>Energy consumption</li>
+<li>Product yield</li>
+</ul>
+<p>The objective is to establish a reliable process window within which every batch meets specifications.</p>
+</article><article hidden><header><div><small>CHAPTER 25 / 32</small><h1>Manufacturing economics</h1></div></header><p>A commercially valuable material must be economically viable.</p>
+<p>The production cost can be expressed as:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Cost/kg</mtext><mo>=</mo><mfrac><mtext>Total production expenditure</mtext><mtext>Saleable kilograms produced</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Cost/kg}=
+\frac{\text{Total production expenditure}}
+{\text{Saleable kilograms produced}}</annotation></semantics></math></span></p>
+<p>Expenditure includes:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Cost category</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Raw materials</td>
+<td>Chemicals, metals, precursors</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>Heating, electricity, drying</td>
+</tr>
+<tr>
+<td>Consumables</td>
+<td>Filters, gases, solvents</td>
+</tr>
+<tr>
+<td>Labor</td>
+<td>Operators and engineers</td>
+</tr>
+<tr>
+<td>Capital expenditure allocation</td>
+<td>Furnaces, reactors, buildings</td>
+</tr>
+<tr>
+<td>Quality control</td>
+<td>Instruments and testing</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Replacement parts and servicing</td>
+</tr>
+<tr>
+<td>Waste management</td>
+<td>Treatment and disposal</td>
+</tr>
+<tr>
+<td>Yield losses</td>
+<td>Rejected and unrecovered material</td>
+</tr>
+</tbody></table></div>
+<h3>Illustrative cost model</h3>
+<p>Suppose producing a batch requires:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Expense</th>
+<th align="right">Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Raw materials</td>
+<td align="right">₹5,00,000</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td align="right">₹60,000</td>
+</tr>
+<tr>
+<td>Labor</td>
+<td align="right">₹30,000</td>
+</tr>
+<tr>
+<td>Consumables</td>
+<td align="right">₹20,000</td>
+</tr>
+<tr>
+<td>Equipment allocation</td>
+<td align="right">₹40,000</td>
+</tr>
+<tr>
+<td>Quality and waste management</td>
+<td align="right">₹20,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>₹6,70,000</strong></td>
+</tr>
+</tbody></table></div>
+<p>If saleable output is 1,000 kg:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Cost</mtext><mo>=</mo><mtext>₹</mtext><mn>670</mn><mi mathvariant="normal">/</mi><mi>k</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\text{Cost}=₹670/kg</annotation></semantics></math></span></p>
+<p>If saleable output falls to 800 kg:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Cost</mtext><mo>=</mo><mtext>₹</mtext><mn>837.50</mn><mi mathvariant="normal">/</mi><mi>k</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\text{Cost}=₹837.50/kg</annotation></semantics></math></span></p>
+<p>A reduction in yield from 100% to 80% increases cost per saleable kilogram by 25%, assuming fixed batch expenditure.</p>
+<p>These are illustrative economics, not current LFP market quotations.</p>
+</article><article hidden><header><div><small>CHAPTER 26 / 32</small><h1>How the design process differs across material categories</h1></div></header><p>The framework remains similar, although the dominant scientific problems change.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Design variables</th>
+<th>Computational methods</th>
+<th>Production methods</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Battery materials</td>
+<td>Composition, redox, diffusion</td>
+<td>DFT, NEB, MD</td>
+<td>Solid-state, precipitation</td>
+</tr>
+<tr>
+<td>Catalysts</td>
+<td>Surface geometry, active sites</td>
+<td>DFT, microkinetics</td>
+<td>Impregnation, precipitation</td>
+</tr>
+<tr>
+<td>Semiconductors</td>
+<td>Band structure, doping, defects</td>
+<td>DFT, GW, device simulation</td>
+<td>Crystal growth, CVD</td>
+</tr>
+<tr>
+<td>Metals and alloys</td>
+<td>Composition, phases, grains</td>
+<td>CALPHAD, MD, FEA</td>
+<td>Melting, casting, rolling</td>
+</tr>
+<tr>
+<td>Polymers</td>
+<td>Monomers, chain structure</td>
+<td>Quantum chemistry, MD</td>
+<td>Polymerization, extrusion</td>
+</tr>
+<tr>
+<td>Ceramics</td>
+<td>Crystal phase, porosity</td>
+<td>DFT, phase-field</td>
+<td>Powder processing, sintering</td>
+</tr>
+<tr>
+<td>Composites</td>
+<td>Fiber architecture, interfaces</td>
+<td>MD, FEA</td>
+<td>Layup, molding, curing</td>
+</tr>
+<tr>
+<td>Solar materials</td>
+<td>Band gap, charge transport</td>
+<td>DFT, GW, device models</td>
+<td>Deposition, solution processing</td>
+</tr>
+<tr>
+<td>Membranes</td>
+<td>Pore size, chemical affinity</td>
+<td>MD, Monte Carlo</td>
+<td>Casting, polymer processing</td>
+</tr>
+<tr>
+<td>Superconductors</td>
+<td>Electronic and phonon interactions</td>
+<td>Electronic structure, many-body methods</td>
+<td>Crystal growth, deposition</td>
+</tr>
+</tbody></table></div>
+<h2>Example A — Designing a new alloy</h2>
+<pre><code class="language-text">Target strength and temperature resistance
+                    ↓
+Choose alloying elements
+                    ↓
+CALPHAD phase prediction
+                    ↓
+DFT and precipitation modeling
+                    ↓
+Melt and cast experimental alloys
+                    ↓
+Heat treatment
+                    ↓
+SEM, XRD and composition analysis
+                    ↓
+Tensile, fatigue and creep testing
+                    ↓
+Optimize rolling and thermal processing
+                    ↓
+Industrial production
+</code></pre>
+<h2>Example B — Designing a semiconductor</h2>
+<pre><code class="language-text">Target electronic or optical properties
+                    ↓
+Predict crystal and electronic structure
+                    ↓
+Calculate band gaps and defects
+                    ↓
+Select dopants and substrates
+                    ↓
+Grow crystal or deposit film
+                    ↓
+Measure composition and crystal quality
+                    ↓
+Measure carrier density and mobility
+                    ↓
+Fabricate test device
+                    ↓
+Reliability and manufacturing qualification
+</code></pre>
+<h2>Example C — Designing a catalyst</h2>
+<pre><code class="language-text">Select desired chemical reaction
+                    ↓
+Identify possible catalytic surfaces
+                    ↓
+Calculate adsorption energies
+                    ↓
+Calculate reaction barriers
+                    ↓
+Model reaction rates and selectivity
+                    ↓
+Synthesize catalyst
+                    ↓
+Characterize surface and active sites
+                    ↓
+Test conversion, selectivity and lifetime
+                    ↓
+Optimize reactor and catalyst production
+</code></pre>
+<h2>Example D — Designing a polymer</h2>
+<pre><code class="language-text">Target strength, flexibility and stability
+                    ↓
+Choose monomers and molecular architecture
+                    ↓
+Quantum chemistry and polymer simulations
+                    ↓
+Polymer synthesis
+                    ↓
+Molecular weight characterization
+                    ↓
+Thermal and mechanical testing
+                    ↓
+Extrusion, molding or film processing
+                    ↓
+Product qualification
+</code></pre>
+</article><article hidden><header><div><small>CHAPTER 27 / 32</small><h1>The complete software stack for materials discovery</h1></div></header><div class="wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chemistry representation</td>
+<td>RDKit, Open Babel</td>
+</tr>
+<tr>
+<td>Crystal representation</td>
+<td>pymatgen, ASE</td>
+</tr>
+<tr>
+<td>Materials databases</td>
+<td>Materials Project, OQMD, NOMAD</td>
+</tr>
+<tr>
+<td>Quantum chemistry</td>
+<td>ORCA, PySCF</td>
+</tr>
+<tr>
+<td>Periodic DFT</td>
+<td>VASP, Quantum ESPRESSO, GPAW</td>
+</tr>
+<tr>
+<td>Molecular dynamics</td>
+<td>LAMMPS, GROMACS, CP2K</td>
+</tr>
+<tr>
+<td>ML potentials</td>
+<td>MACE, NequIP, CHGNet</td>
+</tr>
+<tr>
+<td>Crystal generation</td>
+<td>DiffCSP, MatterGen</td>
+</tr>
+<tr>
+<td>Structure prediction</td>
+<td>AIRSS, USPEX, CALYPSO</td>
+</tr>
+<tr>
+<td>Phonons</td>
+<td>Phonopy, Phono3py</td>
+</tr>
+<tr>
+<td>Thermodynamics</td>
+<td>pycalphad, Thermo-Calc</td>
+</tr>
+<tr>
+<td>Phase-field modeling</td>
+<td>MOOSE, FiPy</td>
+</tr>
+<tr>
+<td>Multiphysics</td>
+<td>COMSOL, ANSYS</td>
+</tr>
+<tr>
+<td>Fluid dynamics</td>
+<td>OpenFOAM</td>
+</tr>
+<tr>
+<td>Battery simulation</td>
+<td>PyBaMM</td>
+</tr>
+<tr>
+<td>Process simulation</td>
+<td>Aspen Plus, DWSIM</td>
+</tr>
+<tr>
+<td>Workflow orchestration</td>
+<td>AiiDA, atomate2, jobflow</td>
+</tr>
+<tr>
+<td>Bayesian optimization</td>
+<td>BoTorch, Ax</td>
+</tr>
+<tr>
+<td>XRD analysis</td>
+<td>GSAS-II, FullProf</td>
+</tr>
+<tr>
+<td>Microscopy analysis</td>
+<td>Fiji, HyperSpy</td>
+</tr>
+<tr>
+<td>Experimental records</td>
+<td>ELNs, LIMS</td>
+</tr>
+<tr>
+<td>Industrial control</td>
+<td>PLC, SCADA, MES</td>
+</tr>
+</tbody></table></div>
+<p>No single software package covers this entire scientific workflow.</p>
+</article><article hidden><header><div><small>CHAPTER 28 / 32</small><h1>Where AI enters materials science</h1></div></header><p>AI can participate at almost every stage.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>AI application</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Literature research</td>
+<td>Extract compositions and experimental procedures</td>
+</tr>
+<tr>
+<td>Hypothesis generation</td>
+<td>Suggest mechanisms and modifications</td>
+</tr>
+<tr>
+<td>Composition discovery</td>
+<td>Generate candidate chemical formulas</td>
+</tr>
+<tr>
+<td>Structure generation</td>
+<td>Predict atomic arrangements</td>
+</tr>
+<tr>
+<td>Property prediction</td>
+<td>Estimate material properties</td>
+</tr>
+<tr>
+<td>DFT acceleration</td>
+<td>Predict energies and forces</td>
+</tr>
+<tr>
+<td>Simulation execution</td>
+<td>Configure and troubleshoot workflows</td>
+</tr>
+<tr>
+<td>Synthesis planning</td>
+<td>Recommend precursor and processing alternatives</td>
+</tr>
+<tr>
+<td>Experiment selection</td>
+<td>Optimize information gained per experiment</td>
+</tr>
+<tr>
+<td>Characterization</td>
+<td>Interpret spectra, diffraction and microscopy</td>
+</tr>
+<tr>
+<td>Failure analysis</td>
+<td>Connect observations to possible causes</td>
+</tr>
+<tr>
+<td>Scale-up</td>
+<td>Model process behavior</td>
+</tr>
+<tr>
+<td>Quality control</td>
+<td>Detect anomalous production batches</td>
+</tr>
+<tr>
+<td>Manufacturing</td>
+<td>Optimize process parameters within validated limits</td>
+</tr>
+</tbody></table></div>
+<p>The most ambitious architecture is a closed-loop materials discovery system.</p>
+<pre><code class="language-text">                  Scientific literature
+                          +
+                  Materials databases
+                          +
+                  Experimental history
+                          │
+                          ▼
+                 AI research scientist
+                          │
+                Generate hypotheses
+                          │
+                          ▼
+                   Simulation tools
+               DFT / MD / CALPHAD
+                          │
+                          ▼
+                 Candidate selection
+                          │
+                          ▼
+                    Experiment design
+                          │
+                          ▼
+                  Physical laboratory
+                          │
+                          ▼
+              Characterization instruments
+             XRD / SEM / Raman / ICP / XPS
+                          │
+                          ▼
+                 Performance testing
+                          │
+                          ▼
+                  Scientific reasoning
+                          │
+                          ▼
+                    Update model
+                          │
+                          └──────► Repeat
+</code></pre>
+<p>The difficult part is maintaining a reliable connection between computational predictions and physical experimental evidence.</p>
+</article><article hidden><header><div><small>CHAPTER 29 / 32</small><h1>Where the biggest unsolved problems are</h1></div></header><p>From an AI-for-materials perspective, I would divide the problems into seven categories.</p>
+<h2>29.1 Predicting synthesizability</h2>
+<p>A model generates a promising crystal structure.</p>
+<p>Can someone physically make it?</p>
+<p>You need to understand:</p>
+<ul>
+<li>Accessible reaction pathways</li>
+<li>Competing phases</li>
+<li>Precursor decomposition</li>
+<li>Nucleation</li>
+<li>Kinetic barriers</li>
+<li>Processing conditions</li>
+</ul>
+<p>A stability prediction answers only part of this question.</p>
+<h2>29.2 Predicting synthesis outcomes</h2>
+<p>Given starting chemicals and processing conditions, predict:</p>
+<ul>
+<li>Which crystal phases form</li>
+<li>Their relative fractions</li>
+<li>Particle sizes</li>
+<li>Defect concentrations</li>
+<li>Impurity profiles</li>
+<li>Morphology</li>
+<li>Yield</li>
+</ul>
+<p>This is considerably more complex than predicting a property from an ideal crystal structure.</p>
+<h2>29.3 Connecting processing to performance</h2>
+<p>Two materials can have the same chemical formula and significantly different performance.</p>
+<p>The missing variables may include:</p>
+<ul>
+<li>Grain size</li>
+<li>Defect distribution</li>
+<li>Surface chemistry</li>
+<li>Residual stress</li>
+<li>Porosity</li>
+<li>Processing history</li>
+</ul>
+<p>These variables are difficult to capture in standard computational materials databases.</p>
+<h2>29.4 Understanding failed experiments</h2>
+<p>Published papers tend to emphasize successful results.</p>
+<p>However, a materials scientist also needs to know:</p>
+<ul>
+<li>Which synthesis attempts failed.</li>
+<li>What impurities formed.</li>
+<li>Which conditions caused failure.</li>
+<li>How the failure was diagnosed.</li>
+<li>What experiment resolved it.</li>
+</ul>
+<p>Systematic negative experimental data is valuable for learning these relationships.</p>
+<h2>29.5 Interpreting multiple instruments together</h2>
+<p>Imagine an AI receives:</p>
+<ul>
+<li>A raw XRD pattern</li>
+<li>Raman spectra</li>
+<li>SEM images</li>
+<li>ICP-OES measurements</li>
+<li>Furnace temperature logs</li>
+<li>Electrochemical cycling curves</li>
+</ul>
+<p>Can it determine why a material underperformed and recommend the most informative next experiment?</p>
+<p>This requires multimodal scientific reasoning and uncertainty management.</p>
+<h2>29.6 Simulating realistic timescales</h2>
+<p>Many materials degrade over months or years.</p>
+<p>Direct atomistic simulations often cover much shorter timescales.</p>
+<p>Bridging that gap requires accelerated sampling, kinetic modeling, degradation models and experimental validation.</p>
+<h2>29.7 Scaling laboratory discoveries into production</h2>
+<p>A model may discover an excellent laboratory synthesis procedure.</p>
+<p>Whether it remains reproducible, affordable and controllable at industrial scale is a separate research problem.</p>
+</article><article hidden><header><div><small>CHAPTER 30 / 32</small><h1>The most valuable data in materials science</h1></div></header><p>A conventional computational dataset might contain:</p>
+<pre><code class="language-text">Crystal structure
+Chemical composition
+Formation energy
+Band gap
+Elastic constants
+</code></pre>
+<p>A complete experimental materials dataset would contain much more.</p>
+<pre><code class="language-text">MATERIAL ID
+│
+├── Target specifications
+│
+├── Chemical composition
+│
+├── Atomic structure
+│
+├── Computational predictions
+│   ├── DFT parameters
+│   ├── Energies
+│   ├── Forces
+│   ├── Stability
+│   └── Electronic properties
+│
+├── Raw material provenance
+│   ├── Supplier
+│   ├── Batch
+│   ├── Purity
+│   └── Initial characterization
+│
+├── Synthesis history
+│   ├── Equipment
+│   ├── Temperature versus time
+│   ├── Pressure
+│   ├── Atmosphere
+│   ├── Mixing
+│   └── Operator observations
+│
+├── Characterization
+│   ├── Raw XRD
+│   ├── Raw Raman
+│   ├── Raw FTIR
+│   ├── SEM images
+│   ├── ICP measurements
+│   └── Thermal analysis
+│
+├── Functional performance
+│   ├── Test conditions
+│   ├── Raw measurements
+│   ├── Replicates
+│   └── Degradation
+│
+├── Failure analysis
+│
+├── Next experimental decision
+│
+└── Manufacturing economics
+</code></pre>
+<p>The particularly valuable dataset would preserve the relationship between every one of these stages for the same physical sample and its subsequent iterations.</p>
+</article><article hidden><header><div><small>CHAPTER 31 / 32</small><h1>How I would recommend learning this field</h1></div></header><p>If your objective is to understand materials science deeply enough to build AI systems for scientific discovery, I would follow this sequence.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th align="right">Order</th>
+<th>Subject</th>
+<th>What to learn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>General chemistry</td>
+<td>Atoms, orbitals, bonding, oxidation states</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Physical chemistry</td>
+<td>Energy, equilibrium, entropy, kinetics</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Materials science</td>
+<td>Structure–processing–property relationships</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Crystallography</td>
+<td>Unit cells, symmetry, defects, diffraction</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Quantum mechanics</td>
+<td>Wavefunctions, operators, Hamiltonians</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Solid-state physics</td>
+<td>Bands, density of states, transport</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>DFT</td>
+<td>Functionals, convergence, energies, forces</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Computational thermodynamics</td>
+<td>Convex hulls, phase diagrams, CALPHAD</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>Molecular dynamics</td>
+<td>Force fields, trajectories, diffusion</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>ML potentials</td>
+<td>Equivariant networks, energy and force learning</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Synthesis chemistry</td>
+<td>Precursor selection and reaction mechanisms</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Characterization</td>
+<td>XRD, Raman, SEM, XPS, ICP</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>Experimental design</td>
+<td>DOE, Bayesian optimization, uncertainty</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>Process engineering</td>
+<td>Reactors, heat transfer, mass transfer</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Manufacturing</td>
+<td>Scale-up, quality control, economics</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td>Autonomous science</td>
+<td>Closed-loop experimentation and AI agents</td>
+</tr>
+</tbody></table></div>
+<h3>Recommended foundational books</h3>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Book</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>Materials Science and Engineering: An Introduction</em> — Callister</td>
+<td>Overall materials science</td>
+</tr>
+<tr>
+<td><em>Physical Chemistry</em> — Atkins</td>
+<td>Physical chemistry</td>
+</tr>
+<tr>
+<td><em>Introduction to Solid State Physics</em> — Kittel</td>
+<td>Solid-state physics</td>
+</tr>
+<tr>
+<td><em>Introduction to Quantum Mechanics</em> — Griffiths</td>
+<td>Quantum mechanics</td>
+</tr>
+<tr>
+<td><em>Density Functional Theory: A Practical Introduction</em> — Sholl and Steckel</td>
+<td>DFT</td>
+</tr>
+<tr>
+<td><em>Electronic Structure</em> — Richard Martin</td>
+<td>Computational electronic structure</td>
+</tr>
+<tr>
+<td><em>Understanding Molecular Simulation</em> — Frenkel and Smit</td>
+<td>Molecular simulation</td>
+</tr>
+<tr>
+<td><em>Elements of X-Ray Diffraction</em> — Cullity and Stock</td>
+<td>Crystallography</td>
+</tr>
+<tr>
+<td><em>Phase Transformations in Metals and Alloys</em> — Porter, Easterling and Sherif</td>
+<td>Phase transformations</td>
+</tr>
+<tr>
+<td><em>Materials Selection in Mechanical Design</em> — Ashby</td>
+<td>Engineering material selection</td>
+</tr>
+</tbody></table></div>
+</article><article hidden><header><div><small>CHAPTER 32 / 32</small><h1>What this means for First Matter Labs</h1></div></header><p>For the kind of AI-for-science infrastructure you are interested in building, I would think about materials discovery as three interconnected systems.</p>
+<h3>Layer 1 — Computational discovery</h3>
+<p>Predict which materials might possess useful properties.</p>
+<ul>
+<li>Quantum chemistry</li>
+<li>DFT</li>
+<li>Molecular dynamics</li>
+<li>Generative models</li>
+<li>Thermodynamic screening</li>
+</ul>
+<h3>Layer 2 — Experimental discovery</h3>
+<p>Establish whether the material can be produced and whether the predictions survive physical testing.</p>
+<ul>
+<li>Synthesis</li>
+<li>Instrument control</li>
+<li>Characterization</li>
+<li>Experimental reasoning</li>
+<li>Failure analysis</li>
+<li>Iterative optimization</li>
+</ul>
+<h3>Layer 3 — Industrial translation</h3>
+<p>Establish whether the material can be reliably produced at commercial scale.</p>
+<ul>
+<li>Process engineering</li>
+<li>Pilot production</li>
+<li>Manufacturing optimization</li>
+<li>Quality control</li>
+<li>Economics</li>
+<li>Product qualification</li>
+</ul>
+<p>My assessment is that the strongest opportunity for an experimental AI infrastructure company lies in connecting these three layers, particularly through instrument-verified experimental data.</p>
+<p>For example, a materials AI evaluation could give an agent:</p>
+<blockquote>
+<p>A target battery material, candidate crystal structures, computational tools, available precursors, laboratory equipment, a measurement budget and a specified performance objective.</p>
+</blockquote>
+<p>The agent must then:</p>
+<ol>
+<li>Select a candidate and justify its chemistry.</li>
+<li>Perform appropriate computational screening.</li>
+<li>Design a synthesis experiment.</li>
+<li>Obtain physical experimental results.</li>
+<li>Interpret raw characterization data.</li>
+<li>Identify why the material succeeded or failed.</li>
+<li>Select the next experiment.</li>
+<li>Improve measured performance within budget.</li>
+<li>Demonstrate reproducibility.</li>
+<li>Estimate manufacturing feasibility.</li>
+</ol>
+<p>The final evaluation would be grounded in actual physical measurements.</p>
+<p><strong>The fundamental scientific problem is learning the complete relationship between composition, atomic structure, synthesis, microstructure, measured properties and real-world performance.</strong></p>
+<p>DFT addresses an important part of that relationship. Building a system that can navigate the entire relationship is a much larger opportunity.</p>
+</article><footer><button id=prev>← Previous chapter</button><button id=next>Next chapter →</button></footer></section></main>
+<script>
+const articles=[...document.querySelectorAll('article')],nav=document.querySelector('nav'),groups={0:'Foundations',6:'Computational methods',14:'Design & synthesis',19:'Testing & optimization',23:'Manufacturing',26:'Software & AI',30:'Further study'},titles='What is materials design?|The development pipeline|Atoms, bonds & structure|Crystallography|Setting design targets|Chemical design space|Quantum mechanics|Density functional theory|A DFT workflow|Thermodynamics|Kinetics|Molecular dynamics|ML interatomic potentials|Multiscale modeling|Generating candidates|Synthesis planning|Synthesis techniques|Manufacturing LiFePO₄|One tonne of LFP|Characterization|Functional testing|Experimental optimization|DOE & Bayesian optimization|Scaling up|Manufacturing economics|Comparing material classes|Software stack|AI in materials science|Unsolved problems|Experimental data|Learning roadmap|First Matter Labs'.split('|')
+let current=0,last='',names=[],links=[],font=0
+articles.forEach((a,i)=>{
+if(groups[i]){last=groups[i];nav.insertAdjacentHTML('beforeend','<small>'+last.toUpperCase()+'</small>')}
+names.push(last);let link=document.createElement('a');link.href='#chapter-'+(i+1);link.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+titles[i];link.onclick=()=>document.body.classList.remove('open');nav.append(link);links.push(link)
+})
+function lattice(i){
+let points=[],lines='',nodes=''
+for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+let X=120+50*x-35*z,Y=106+47*y+15*x+22*z
+for(let p of points)if(Math.abs(p.x-x)+Math.abs(p.y-y)+Math.abs(p.z-z)==1)lines+='<path d="M'+X+' '+Y+'L'+p.X+' '+p.Y+'"/>'
+points.push({x,y,z,X,Y})}
+for(let p of points.sort((a,b)=>a.z-b.z))nodes+='<circle cx="'+p.X+'" cy="'+p.Y+'" r="'+((p.x+p.y+p.z+i)%2?6:10)+'" fill="url(#'+((p.x+p.y+p.z+i)%2?'ash':'blue')+')"/>'
+return '<svg viewBox="0 0 240 212" aria-hidden="true"><defs>'+['blue','ash'].map((n,j)=>'<radialGradient id="'+n+'" cx=".28" cy=".22" r=".85"><stop stop-color="'+(j?'white':'#9bbcff')+'"/><stop offset=".65" stop-color="'+(j?'#b6c2d4':'#305fd3')+'"/><stop offset="1" stop-color="'+(j?'#64768e':'#112f85')+'"/></radialGradient>').join('')+'</defs><g stroke="#8197bc" stroke-width="1.3">'+lines+'</g>'+nodes+'</svg>'}
+function show(){
+current=Math.min(31,Math.max(0,(Number(location.hash.split('-')[1])||1)-1))|0
+articles.forEach((a,i)=>{a.hidden=i!==current;links[i].toggleAttribute('aria-current',i===current)})
+document.querySelector('header svg')?.remove();articles[current].querySelector('header').insertAdjacentHTML('beforeend',lattice(current))
+group.textContent=names[current];document.title=titles[current]+' · Materials Design';back.disabled=prev.disabled=current===0;forward.disabled=next.disabled=current===31
+links[current].scrollIntoView({block:'nearest'});window.scrollTo(0,0);update()
+}
+function update(){progress.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+onhashchange=show;onscroll=update;show()
+back.onclick=prev.onclick=()=>links[current-1]?.click();forward.onclick=next.onclick=()=>links[current+1]?.click()
+menu.onclick=shade.onclick=()=>document.body.classList.toggle('open')
+size.onclick=()=>document.querySelector('section').style.fontSize=['','21px','23px','16px'][font=(font+1)%4]
+query.oninput=()=>{let q=query.value.toLowerCase().trim();links.forEach((l,i)=>l.style.display=(l.textContent+' '+articles[i].textContent).toLowerCase().includes(q)?'':'none');nav.querySelectorAll('small').forEach(s=>s.style.display=q?'none':'');nav.scrollTop=0;nav.querySelector('p')?.remove();if(links.every(l=>l.style.display))nav.insertAdjacentHTML('beforeend','<p>No chapters found.</p>')}
+onkeydown=e=>{if(e.key==='Escape')document.body.classList.remove('open');if(e.target===query)return;if(e.key==='ArrowRight')forward.click();if(e.key==='ArrowLeft')back.click()}
+</script></html>
